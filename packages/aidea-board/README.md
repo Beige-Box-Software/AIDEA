@@ -67,7 +67,7 @@ aidea-board run "Shareable weekly meal plans for our recipe app"     # review an
 aidea-board run --file idea.md --out prompt.md
 ```
 
-`run` refines the idea, asks up to eight follow-up questions, each asking for one decision, when you are on a terminal (Enter skips one), passes your answers through the input safety screen before any other step reads them, picks the board, runs the reviewers in parallel, writes the board's verdict and then the coding-agent prompt. The prompt goes to standard output and to `prompt.md` in the run folder; progress, token counts and the estimated cost go to standard error.
+`run` refines the idea and, when you are on a terminal, asks up to eight follow-up questions, each asking for one decision (Enter skips one). A question can list a few likely answers by letter, the first being the one the refine step suggests: type a letter to pick one, or type your own answer. Your answers pass through the input safety screen before any other step reads them. Then `run` picks the board, runs the reviewers in parallel, writes the board's verdict and then the coding-agent prompt. The prompt goes to standard output and to `prompt.md` in the run folder; progress, token counts and the estimated cost go to standard error.
 
 | Flag | Effect |
 |------|--------|
@@ -89,7 +89,7 @@ Other commands:
 | `resume <run>` | Continue a run that stopped (Ctrl-C, a bad key, no credit, a network failure). Finished calls are never repeated. Pass `--no-enhance` again if the run was started that way |
 | `regenerate <run> [--outcome prompt\|ideation]` | Write the run's ending again from the same reviews, or its other ending: one call, and the old file is kept in `history/`. A run whose answers were never screened (one from an earlier version) gets that safety screen first, as one more call |
 | `continue <run> [--direction N] [--note "..."]` | Another round: a new run from a finished one (see below) |
-| `answer <run> --file answers.json` | Answer a waiting run's questions (a JSON array of strings), then `resume` |
+| `answer <run> --file answers.json` | Answer a waiting run's questions, then `resume`. The file is a JSON array with one entry per question: the number of a choice the question lists (1 for `a`), a string with your own words, or `""` to skip that question |
 | `runs list`, `runs show <run>` | Past runs, with per-phase tokens and cost |
 | `schedule "<idea>"`, `schedule list`, `schedule start <id>` | Save an ideation idea for this workspace and start that run later, on demand. The idea is one quoted argument or `--file`; `--title "a few words"` names the schedule. Saving and listing call no model, and saving prints the command that starts the schedule. Both take `--runs-dir` (a schedule saved with a runs folder is listed and started with that folder; the printed command carries it) and `--json` (saving then prints `status: "scheduled"` with `id`, `dir` and `start_command`, the list an array). `<id>` is an id from `schedule list`, or `last`. Start is a normal ideation run and takes the flags of `run` except `--file`: the tier and the reviewers are the ones this start command names, and the safety screen stays on unless this start command itself has `--no-enhance`. A schedule whose last run is unfinished is not started again (exit 2) until that run is finished or its folder deleted |
 | `agents list`, `agents show <id>` | The built-in reviewers and yours |

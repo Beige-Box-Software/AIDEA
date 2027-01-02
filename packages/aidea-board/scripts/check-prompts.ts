@@ -11,7 +11,9 @@ import {
   applySecurityGate,
   buildEnhanceOrchestratorInput,
   enhanceOrchestratorSystem,
+  MAX_CHOICE_HEADER_CHARS,
   MAX_FOLLOW_UP_QUESTIONS,
+  MAX_QUESTION_CHOICES,
   mergeScreens,
   mergeUnresolvedAssumptions,
   normalizeSpecialists,
@@ -104,6 +106,17 @@ check("the orchestrator's prompt states the question limit the code enforces, in
   firstPass.includes(`rank by impact, at most ${MAX_FOLLOW_UP_QUESTIONS}. Each question asks for one decision`) &&
   firstPass.includes(`"follow_up_questions":["one decision per question, max ${MAX_FOLLOW_UP_QUESTIONS}"]`) &&
   firstPass.includes(`with up to ${MAX_FOLLOW_UP_QUESTIONS} questions that`), firstPass);
+// ── Enhancement: choices for the follow-up questions ──────────────────────
+check("the first pass asks for choices in the shape and with the limits the code enforces",
+  firstPass.includes(`"follow_up_choices":[{"question":"the question, word for word as in follow_up_questions","header":"at most ${MAX_CHOICE_HEADER_CHARS} characters","choices":[{"label":"1 to 5 words","description":"one sentence"}]}]`) &&
+  firstPass.includes(`Give 2 or ${MAX_QUESTION_CHOICES} choices`) &&
+  firstPass.includes("Put the choice you would suggest first") &&
+  // A question that gets no choices must still be asked: the prompt says it stays in follow_up_questions.
+  firstPass.includes("it stays in follow_up_questions and is asked without choices") &&
+  MAX_QUESTION_CHOICES === 3 && MAX_CHOICE_HEADER_CHARS === 12, firstPass);
+// The second pass asks nothing: its questions are never shown, so it is not told to write choices for them.
+check("the second pass is not asked for choices",
+  !enhanceOrchestratorSystem("further").includes("follow_up_choices") && !enhanceOrchestratorSystem(undefined).includes("follow_up_choices"));
 const nineQuestions = Array.from({ length: MAX_FOLLOW_UP_QUESTIONS + 1 }, (_, i) => `Question ${i + 1}?`);
 const keptQuestions = normalizeSpecialists({ intent_analyst: { inferred_intent: "x", questions_for_user: nineQuestions } }).intent_analyst.questions_for_user;
 check("the Intent Analyst's questions are kept up to the limit of eight, and a ninth is cut",

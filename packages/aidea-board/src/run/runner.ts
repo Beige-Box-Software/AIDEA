@@ -3,7 +3,7 @@
 // ones that the provider still billed (marked partial).
 
 import { estimateCostUsd } from "../core/models.ts";
-import type { Clarification } from "../core/stages.ts";
+import type { Clarification, QuestionChoices } from "../core/stages.ts";
 import { ProviderError, type ModelClient, type ModelRole, type ModelRoleConfig } from "../providers/types.ts";
 import { advance, outputPath, phaseOf, writeAnswers, type OutputMeta, type PendingTask, type PipelineContext, type Step } from "./pipeline.ts";
 import type { RunStore } from "./store.ts";
@@ -33,9 +33,10 @@ export interface RunnerDeps {
   concurrency: number;
   /**
    * Answers to the follow-up questions. Return [] or null to skip them; return
-   * undefined to stop and leave the run waiting for answers.
+   * undefined to stop and leave the run waiting for answers. `choices` has one
+   * entry per question; an answer that is one of them carries its number as `pick`.
    */
-  ask?: (questions: string[], refinedPrompt: string) => Promise<Clarification[] | null | undefined>;
+  ask?: (questions: string[], refinedPrompt: string, choices: QuestionChoices[]) => Promise<Clarification[] | null | undefined>;
   onEvent?: (e: RunnerEvent) => void;
   signal?: AbortSignal;
 }
@@ -130,7 +131,7 @@ export async function runToCompletion(store: RunStore, ctx: PipelineContext, dep
       continue;
     }
     if (step.kind === "questions") {
-      const answers = deps.ask ? await deps.ask(step.questions, step.refinedPrompt) : undefined;
+      const answers = deps.ask ? await deps.ask(step.questions, step.refinedPrompt, step.choices) : undefined;
       if (answers === undefined) {
         store.updateMeta({ status: "needs_answers" });
         return step;

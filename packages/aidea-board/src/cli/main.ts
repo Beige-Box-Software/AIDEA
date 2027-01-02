@@ -47,7 +47,10 @@ Your own key (Anthropic):
                                          Another round: a new run from a finished one. Starts from the
                                          report's "Run this next" request, or from direction N of the
                                          report, plus your note. Ends in a coding prompt by default
-  answer <run> --file answers.json | --skip   Record answers to a waiting run's questions
+  answer <run> --file answers.json | --skip   Record answers to a waiting run's questions. The file
+                                         is a JSON array with one entry per question: the number
+                                         of a choice the question lists, a string with your own
+                                         words, or "" to skip that question
 
 Inside a coding agent (Claude Code, Codex, Cursor, ...), no key needed:
   start [--file idea.md] [run flags]     Create a run; prints the first step as JSON

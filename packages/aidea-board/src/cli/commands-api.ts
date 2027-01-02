@@ -9,7 +9,7 @@ import { parseArgs } from "node:util";
 import { generateTask, ingestGenerated } from "../core/generate.ts";
 import { estimateCostUsd, PRICES_CHECKED_ON } from "../core/models.ts";
 import { redact } from "../core/redact.ts";
-import type { Clarification } from "../core/stages.ts";
+import { choiceAnswer, type Clarification, type QuestionChoice, type QuestionChoices } from "../core/stages.ts";
 import { AnthropicClient } from "../providers/anthropic.ts";
 import { ProviderError, type Effort } from "../providers/types.ts";
 import { ENDING, runTier, type PipelineContext, type Step } from "../run/pipeline.ts";
@@ -55,14 +55,28 @@ function withoutControls(text: string): string {
 }
 
 /**
+ * A question's choices as lines under it, one letter each. The first choice is
+ * the one the refine step suggests, and the line says so in words: a mark or a
+ * colour alone would not reach a screen reader or a log.
+ */
+function choiceLines(choices: QuestionChoice[], by: string): string {
+  return choices.map((c, i) => `${by}${String.fromCharCode(97 + i)}) ${c.label}${i === 0 ? " (suggested)" : ""}${c.description ? `. ${c.description}` : ""}\n`).join("");
+}
+
+/**
  * Asks the follow-up questions on the terminal. Enter skips one; end of input
  * (Ctrl-D) keeps what was answered and goes on. Ctrl-C returns undefined: the
  * run stops and waits for answers instead of spending the review on a guess.
+ * Where a question lists choices, one lone letter of the list picks that
+ * choice, and anything else is the person's own words, a number included
+ * (it can be the answer itself). The suggestion is never taken for them, so
+ * Enter skips here too.
  */
 export async function askOnTerminal(
   questions: string[],
   refinedPrompt: string,
   io: { input: NodeJS.ReadableStream; output: NodeJS.WritableStream; terminal?: boolean } = { input: process.stdin, output: process.stderr },
+  choices: QuestionChoices[] = [],
 ): Promise<Clarification[] | undefined> {
   // Model text goes to the terminal here, so it gets the same masking as everything else this tool prints.
   const say = (line: string) => io.output.write(redact(line) + "\n");
@@ -84,8 +98,21 @@ export async function askOnTerminal(
   const answers: Clarification[] = [];
   try {
     for (const [i, q] of questions.entries()) {
-      const a = (await rl.question(redact(`\n${i + 1}. ${q}\n> `), { signal: ac.signal })).trim();
-      if (a) answers.push({ question: q, answer: a });
+      const offered = choices[i]?.choices ?? [];
+      // "In full": words that point at a letter ("b, but only for admins") go on as typed, and no later step sees the list.
+      const hint = offered.length ? "   Type one letter to pick, or write your own answer in full. Enter skips.\n" : "";
+      const a = (await rl.question(redact(`\n${i + 1}. ${q}\n${choiceLines(offered, "   ")}${hint}> `), { signal: ac.signal })).trim();
+      if (!a) continue;
+      // One letter, alone or as the list prints it ("b)"). A letter the list does not have is words, such as "y" for yes.
+      const pick = /^[a-z][).]?$/i.test(a) ? a.toLowerCase().charCodeAt(0) - 96 : 0;
+      const choice = offered[pick - 1];
+      if (choice) {
+        // The letter stood for other words, so say which: the person sees what was recorded before the next question.
+        say(`   Picked: ${choice.label}`);
+        answers.push({ question: q, answer: choiceAnswer(choice), pick });
+      } else {
+        answers.push({ question: q, answer: a });
+      }
     }
   } catch {
     /* input closed (Ctrl-D) or interrupted (Ctrl-C) */
@@ -157,8 +184,8 @@ async function executeApi(store: RunStore, flags: ApiFlags): Promise<number> {
   process.once("SIGINT", onSigint);
   let step: Step;
   let stoppedAtQuestions = false;
-  const ask = async (questions: string[], refined: string) => {
-    const answers = await askOnTerminal(questions, refined);
+  const ask = async (questions: string[], refined: string, choices: QuestionChoices[]) => {
+    const answers = await askOnTerminal(questions, refined, undefined, choices);
     if (answers === undefined) stoppedAtQuestions = true;
     return answers;
   };
@@ -221,12 +248,12 @@ async function executeApi(store: RunStore, flags: ApiFlags): Promise<number> {
       // Reached without a terminal, or after Ctrl-C at a question: the run waits for answers.
       const answersHint = answersInputFile(store);
       if (flags.json) {
-        printJson({ status: "questions", run: store.dir, questions: step.questions, answer_command: `${cli} answer ${runRef} --file ${shellQuote(answersHint)}` });
+        printJson({ status: "questions", run: store.dir, questions: step.questions, question_choices: step.choices, answer_command: `${cli} answer ${runRef} --file ${shellQuote(answersHint)}` });
       }
       if (stoppedAtQuestions) err(`\nStopped. No reviewer has run yet. To be asked again on this terminal:\n  ${cli} resume ${runRef}`);
       err("\nThe run is waiting for answers to these questions:");
-      step.questions.forEach((q, i) => err(`  ${i + 1}. ${q}`));
-      err(`\nWrite a JSON array of answers (one string per question, "" to skip one) to a file, then:\n  ${cli} answer ${runRef} --file ${shellQuote(answersHint)}\n  ${cli} resume ${runRef}`);
+      step.questions.forEach((q, i) => err(`  ${i + 1}. ${q}\n${choiceLines(step.choices[i]?.choices ?? [], "     ")}`.trimEnd()));
+      err(`\nWrite a JSON array of answers to a file, one entry per question: the number of a choice (1 for a), a string with your own words, or "" to skip. Then:\n  ${cli} answer ${runRef} --file ${shellQuote(answersHint)}\n  ${cli} resume ${runRef}`);
       err(`Or skip them all: ${cli} answer ${runRef} --skip`);
       return EXIT.waiting;
     }

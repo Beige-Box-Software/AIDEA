@@ -330,12 +330,15 @@ test("under a caution safety screen the Scope Cutter does not get the person's o
 
 // ─── Commands ─────────────────────────────────────────────────────────────
 
-test("the skill's answer on a run made by the full CLI prints the next step, not a command it does not have", () => {
+test("the skill's answer on a run made by the full CLI prints the next step, not a command it does not have", async () => {
   const t = tempHome();
   try {
-    const store = apiRun(t.dir, IDEA);
-    store.writeJson("enhance/initial/orchestrator.json", { value: { enhancement_status: "partial", refined_prompt: "A todo app.", follow_up_questions: ["Who is it for?"], overall_security_level: "clean" }, source: "model" });
-    store.updateMeta({ status: "needs_answers" });
+    // A run of the full CLI that stopped at its questions, as Ctrl-C at a question leaves it. The answer command reads the
+    // questions from the pipeline, so the run holds every step up to them, not a result file alone.
+    const store = apiRun(t.dir, IDEA, { ask: true });
+    const waiting = await runToCompletion(store, { customAgents: [], maxAttempts: 2 }, { client: new MockClient(), models: baseModelTable(), concurrency: 3, ask: async () => undefined });
+    assert.equal(waiting.kind, "questions");
+    assert.equal(store.meta().status, "needs_answers");
     const r = cli("bin-skill", ["answer", store.dir, "--skip"], { cwd: t.dir, env: t.env });
     assert.ok(!r.stderr.includes(" resume "), r.stderr);
     assert.equal(typeof r.json().status, "string");

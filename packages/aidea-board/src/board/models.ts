@@ -58,8 +58,10 @@ export const MODEL_TABLE: Readonly<Record<ModelRole, ModelEntry>> = {
   // eight questions of two sentences beside three full lists come to about 1,100 tokens.
   // 1400 is an estimate with room to spare and has not been measured on live runs.
   enhance_specialist:   { provider: "anthropic", model: "claude-haiku-5-5",  max_tokens: 1400,  effort: "medium", thinking: "disabled", fallbacks: false },
-  // Base budget; see enhanceOrchestratorBudget() in enhance.ts.
-  enhance_orchestrator: { provider: "anthropic", model: "claude-sonnet-5-5", max_tokens: 4000,  effort: "low",    thinking: "adaptive", fallbacks: true },
+  // Base budget; see enhanceOrchestratorBudget() in enhance.ts. 4000 until the first pass also wrote choices for
+  // its questions: eight entries that repeat their question, with three choices of a label and a sentence, come to about 1,200 tokens more.
+  // An estimate, not measured on live runs; a cap is a ceiling, so the room costs nothing when it is not used.
+  enhance_orchestrator: { provider: "anthropic", model: "claude-sonnet-5-5", max_tokens: 5200,  effort: "low",    thinking: "adaptive", fallbacks: true },
   synthesis:            { provider: "anthropic", model: "claude-opus-5-5",   max_tokens: 16000, effort: "low",    thinking: "adaptive", fallbacks: true },
   // The ideation report (ideation.ts): a person reads it, no agent executes it, so it is short (about 900
   // output tokens asked for) and the verdict's model writes it. The cap leaves room for Sonnet's thinking.

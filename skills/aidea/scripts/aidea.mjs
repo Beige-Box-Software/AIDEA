@@ -24,8 +24,10 @@ var MODEL_TABLE = {
   // eight questions of two sentences beside three full lists come to about 1,100 tokens.
   // 1400 is an estimate with room to spare and has not been measured on live runs.
   enhance_specialist: { provider: "anthropic", model: "claude-haiku-5-5", max_tokens: 1400, effort: "medium", thinking: "disabled", fallbacks: false },
-  // Base budget; see enhanceOrchestratorBudget() in enhance.ts.
-  enhance_orchestrator: { provider: "anthropic", model: "claude-sonnet-5-5", max_tokens: 4e3, effort: "low", thinking: "adaptive", fallbacks: true },
+  // Base budget; see enhanceOrchestratorBudget() in enhance.ts. 4000 until the first pass also wrote choices for
+  // its questions: eight entries that repeat their question, with three choices of a label and a sentence, come to about 1,200 tokens more.
+  // An estimate, not measured on live runs; a cap is a ceiling, so the room costs nothing when it is not used.
+  enhance_orchestrator: { provider: "anthropic", model: "claude-sonnet-5-5", max_tokens: 5200, effort: "low", thinking: "adaptive", fallbacks: true },
   synthesis: { provider: "anthropic", model: "claude-opus-5-5", max_tokens: 16e3, effort: "low", thinking: "adaptive", fallbacks: true },
   // The ideation report (ideation.ts): a person reads it, no agent executes it, so it is short (about 900
   // output tokens asked for) and the verdict's model writes it. The cap leaves room for Sonnet's thinking.
@@ -44,6 +46,8 @@ var SPECIALIST_NAMES = {
   intent_analyst: "Intent Analyst"
 };
 var MAX_FOLLOW_UP_QUESTIONS = 8;
+var MAX_QUESTION_CHOICES = 3;
+var MAX_CHOICE_HEADER_CHARS = 12;
 var SPECIALIST_PROMPTS = {
   clarity_analyst: `You are a requirements analyst. The input is a person's idea or request for software that a board of expert reviewers, and then a coding agent, will work from. It is not a prompt for a language model: never suggest personas, roles, output formats or prompt-writing techniques.
 Your lens: is it clear what to build? Check the goal, who it is for, what is in and out of scope, constraints (platform, stack, budget, data, deadlines) and how anyone would know it works.
@@ -129,7 +133,10 @@ JSON only, no markdown:
 {"enhancement_status":"enhanced|partial|blocked","refined_prompt":"the refined request, or empty string if blocked","follow_up_questions":["one decision per question, max ${MAX_FOLLOW_UP_QUESTIONS}"],"changes_made":["what changed - reason"],"security_flags":["hard flag, [] if clean"],"overall_security_level":"clean|caution|blocked","inferred_intent":"pass through from the Intent Analyst verbatim","unresolved_assumptions":["assumption, max 6"]}`;
 var INITIAL_STAGE_ADDON = `
 
-This is the first pass. Populate follow_up_questions with up to ${MAX_FOLLOW_UP_QUESTIONS} questions that, if the person answers them, would allow a more targeted refinement in a second pass. If no clarification is needed, return an empty array.`;
+This is the first pass. Populate follow_up_questions with up to ${MAX_FOLLOW_UP_QUESTIONS} questions that, if the person answers them, would allow a more targeted refinement in a second pass. If no clarification is needed, return an empty array.
+
+Also add follow_up_choices to the JSON: for each question whose answer is one of a few likely options, the options the person can pick from. Give 2 or ${MAX_QUESTION_CHOICES} choices that lead to different software, each with a label of 1 to 5 words and one sentence on what that answer leads to. Put the choice you would suggest first. A yes-or-no question gets both answers as its choices. The person can always answer in their own words, so add no choice such as "Other" or "Not sure", and write no link in a choice. Give no entry to a question that only the person's own words can answer, such as a name, a number or a date: it stays in follow_up_questions and is asked without choices. "question" repeats the question word for word, and "header" names its subject in at most ${MAX_CHOICE_HEADER_CHARS} characters. [] if no question has choices.
+"follow_up_choices":[{"question":"the question, word for word as in follow_up_questions","header":"at most ${MAX_CHOICE_HEADER_CHARS} characters","choices":[{"label":"1 to 5 words","description":"one sentence"}]}]`;
 function enhanceOrchestratorSystem(stage) {
   return stage === "initial" ? ENHANCE_ORCHESTRATOR_SYSTEM + INITIAL_STAGE_ADDON : ENHANCE_ORCHESTRATOR_SYSTEM;
 }
@@ -3708,6 +3715,52 @@ function followUpQuestions(value) {
   if (!Array.isArray(value)) return [];
   return value.map((q) => oneLine(q, MAX_QUESTION_CHARS - 1)).filter(Boolean).slice(0, MAX_FOLLOW_UP_QUESTIONS);
 }
+var MAX_CHOICE_LABEL_CHARS = 60;
+var MAX_CHOICE_DESCRIPTION_CHARS = 200;
+var LINK_IN_CHOICE = /[a-z][a-z0-9+.-]*:\/|(?<![\w:/])\/\/[a-z0-9]|\bwww\.|\bmailto:|\]\(/i;
+function choiceText(value, max) {
+  return oneLine(typeof value === "string" ? redact(value) : value, max);
+}
+function cleanChoices(value) {
+  if (!Array.isArray(value)) return [];
+  const kept = [];
+  const labels = /* @__PURE__ */ new Set();
+  for (const [i, item] of value.entries()) {
+    const c = item;
+    const label = choiceText(c?.label, MAX_CHOICE_LABEL_CHARS);
+    const description = choiceText(c?.description, MAX_CHOICE_DESCRIPTION_CHARS - 1);
+    const usable = label !== "" && label.length <= MAX_CHOICE_LABEL_CHARS && !labels.has(label.toLowerCase()) && !LINK_IN_CHOICE.test(label) && !LINK_IN_CHOICE.test(description);
+    if (!usable && i === 0) return [];
+    if (!usable) continue;
+    labels.add(label.toLowerCase());
+    kept.push({ label, description });
+    if (kept.length === MAX_QUESTION_CHOICES) break;
+  }
+  return kept.length >= 2 ? kept : [];
+}
+function followUpChoices(questions, choices) {
+  const asked = followUpQuestions(questions);
+  const out2 = [];
+  for (const item of Array.isArray(choices) ? choices : []) {
+    const entry = item;
+    const question = oneLine(entry?.question, MAX_QUESTION_CHARS - 1);
+    if (!question || !asked.includes(question) || out2.some((o) => o.question === question)) continue;
+    const kept = cleanChoices(entry?.choices);
+    if (kept.length === 0) continue;
+    const header = choiceText(entry?.header, MAX_CHOICE_HEADER_CHARS);
+    out2.push({ question, header: header.length <= MAX_CHOICE_HEADER_CHARS && !LINK_IN_CHOICE.test(header) ? header : "", choices: kept });
+  }
+  return out2.sort((a, b) => asked.indexOf(a.question) - asked.indexOf(b.question));
+}
+function questionChoices(result) {
+  return result.follow_up_questions.map((q, i) => {
+    const given = result.follow_up_choices.find((c) => c.question === q);
+    return { header: given?.header || `Question ${i + 1}`, choices: given?.choices ?? [] };
+  });
+}
+function choiceAnswer(choice) {
+  return choice.description ? `${choice.label}: ${choice.description}` : choice.label;
+}
 function screenBlock(specialists) {
   const gated = applySecurityGate({ enhancement_status: "enhanced", security_flags: [] }, normalizeSpecialists(specialists));
   if (gated.enhancement_status !== "blocked") return null;
@@ -3715,6 +3768,7 @@ function screenBlock(specialists) {
     enhancement_status: "blocked",
     refined_prompt: "",
     follow_up_questions: [],
+    follow_up_choices: [],
     changes_made: [],
     security_flags: strs(gated.security_flags),
     overall_security_level: "blocked",
@@ -3729,6 +3783,7 @@ function screenOnlyResult(specialists) {
     enhancement_status: "partial",
     refined_prompt: "",
     follow_up_questions: [],
+    follow_up_choices: [],
     changes_made: [],
     security_flags: strs(gated.security_flags),
     overall_security_level: level === "clean" || level === "caution" || level === "blocked" ? level : "caution",
@@ -3756,6 +3811,7 @@ function ingestEnhanceOrchestrator(raw, stopReason, specialists = {}) {
       enhancement_status: status,
       refined_prompt: refined,
       follow_up_questions: followUpQuestions(o.follow_up_questions),
+      follow_up_choices: followUpChoices(o.follow_up_questions, o.follow_up_choices),
       changes_made: strs(o.changes_made),
       security_flags: strs(o.security_flags),
       overall_security_level: level === "clean" || level === "caution" || level === "blocked" ? level : "caution",
@@ -4630,7 +4686,7 @@ function advanceRun(store, ctx) {
       if (enhancement.follow_up_questions.length === 0) {
         writeAnswers(store, [], false, "no questions");
       } else if (opts.ask) {
-        return { kind: "questions", questions: enhancement.follow_up_questions, answersFile: store.path(ANSWERS_FILE), refinedPrompt: enhancement.refined_prompt };
+        return { kind: "questions", questions: enhancement.follow_up_questions, choices: questionChoices(enhancement), answersFile: store.path(ANSWERS_FILE), refinedPrompt: enhancement.refined_prompt };
       } else {
         writeAnswers(store, [], true, "not asked; the questions are carried as unconfirmed assumptions");
       }
@@ -5448,9 +5504,11 @@ function stepJson(store, step, flags = { projectAgents: false, noEnhance: false 
         status: "questions",
         run,
         questions: step.questions,
+        // One entry per question, in the same order. The first choice is the suggestion; an empty list means the question is open.
+        question_choices: step.choices,
         refined_prompt: step.refinedPrompt,
         answers_file: file,
-        answers_format: 'A JSON array with one string per question, in order. Use "" for a question the person skipped.',
+        answers_format: 'A JSON array with one entry per question, in order: the number of the choice the person picked (1 for the first choice), a string with their own words, or "" for a question they skipped.',
         answer_command: `${cli} answer ${shellQuote(run)} --file ${shellQuote(file)}${pa}`,
         skip_command: `${cli} answer ${shellQuote(run)} --skip${pa}`
       };
@@ -5534,7 +5592,17 @@ async function cmdNext(argv) {
   const store = resolveRun(positionals[0], () => runsDirFrom(values["runs-dir"]));
   return printStep(store, harnessFlags(values));
 }
-function parseAnswers(text, questions) {
+function pickedAnswer(index, pick, questions, choices) {
+  const n2 = index + 1;
+  const offered = choices[index]?.choices ?? [];
+  if (offered.length === 0) throw new UsageError(`Answer ${n2} is a number, but question ${n2} lists no choices. Give the person's own words as a string.`);
+  const choice = Number.isInteger(pick) ? offered[pick - 1] : void 0;
+  if (!choice) {
+    throw new UsageError(`Answer ${n2} picks choice ${pick}, but question ${n2} lists ${offered.length} choices. Use a number from 1 to ${offered.length}, or a string with the person's own words.`);
+  }
+  return { question: questions[index] ?? "", answer: choiceAnswer(choice), pick };
+}
+function parseAnswers(text, questions, choices) {
   let raw;
   try {
     raw = JSON.parse(text);
@@ -5543,12 +5611,11 @@ function parseAnswers(text, questions) {
   }
   if (raw && typeof raw === "object" && !Array.isArray(raw) && Array.isArray(raw.answers)) raw = raw.answers;
   if (!Array.isArray(raw)) throw new UsageError("The answers must be a JSON array.");
-  if (raw.every((a) => typeof a === "string")) {
-    if (raw.length > questions.length) throw new UsageError(`There are ${raw.length} answers for ${questions.length} questions.`);
-    return raw.map((a, i) => ({ question: questions[i] ?? "", answer: a.trim() })).filter((c) => c.question && c.answer);
-  }
+  if (raw.length > questions.length) throw new UsageError(`There are ${raw.length} answers for ${questions.length} questions.`);
   return raw.map((a, i) => {
-    if (!a || typeof a !== "object" || typeof a.answer !== "string") throw new UsageError(`Answer ${i + 1} must be a string or {"question", "answer"}.`);
+    if (typeof a === "string") return { question: questions[i] ?? "", answer: a.trim() };
+    if (typeof a === "number") return pickedAnswer(i, a, questions, choices);
+    if (!a || typeof a !== "object" || typeof a.answer !== "string") throw new UsageError(`Answer ${i + 1} must be a string, the number of a choice, or {"question", "answer"}.`);
     const c = a;
     return { question: typeof c.question === "string" && c.question.trim() ? c.question.trim() : questions[i] ?? "", answer: (c.answer ?? "").trim() };
   }).filter((c) => c.question && c.answer);
@@ -5567,15 +5634,16 @@ async function cmdAnswer(argv, hasResume = true) {
   const store = resolveRun(positionals[0], () => runsDirFrom(values["runs-dir"]));
   const meta = store.meta();
   if (store.exists(ANSWERS_FILE)) throw new UsageError("Answers are already recorded for this run. Start a new run to answer differently.");
-  const first = store.readJson("enhance/initial/orchestrator.json");
-  const questions = followUpQuestions(first?.value && typeof first.value === "object" ? first.value.follow_up_questions : void 0);
-  if (!questions.length) throw new UsageError("This run has no questions waiting for answers.");
+  const waiting = advance(store, harnessContext(flags));
+  if (waiting.kind === "failed" || waiting.kind === "blocked") return printStep(store, flags);
+  if (waiting.kind !== "questions") throw new UsageError("This run has no questions waiting for answers.");
+  const { questions, choices } = waiting;
   if (values.skip && values.file) throw new UsageError("Use --file or --skip, not both.");
   if (values.skip) {
     writeAnswers(store, [], true, "skipped by the person");
   } else {
     if (!values.file) throw new UsageError("Give the answers with --file answers.json (or --file - for standard input), or --skip.");
-    const answers = parseAnswers(readAnswersFile(store, values.file), questions);
+    const answers = parseAnswers(readAnswersFile(store, values.file), questions, choices);
     writeAnswers(store, answers, answers.length === 0, answers.length === 0 ? "no answers given" : void 0);
   }
   store.updateMeta({ status: "in_progress" });
@@ -6215,7 +6283,10 @@ Your own key (Anthropic):
                                          Another round: a new run from a finished one. Starts from the
                                          report's "Run this next" request, or from direction N of the
                                          report, plus your note. Ends in a coding prompt by default
-  answer <run> --file answers.json | --skip   Record answers to a waiting run's questions
+  answer <run> --file answers.json | --skip   Record answers to a waiting run's questions. The file
+                                         is a JSON array with one entry per question: the number
+                                         of a choice the question lists, a string with your own
+                                         words, or "" to skip that question
 
 Inside a coding agent (Claude Code, Codex, Cursor, ...), no key needed:
   start [--file idea.md] [run flags]     Create a run; prints the first step as JSON
@@ -6350,7 +6421,10 @@ reads no key: the agent answers each task file with its own model.
                                                 person (directions, what to decide first)
                                                 instead of a coding prompt
   next <run> [--project-agents] [--no-enhance]  Read written answers; prints the next step
-  answer <run> --file answers.json | --skip     Record the person's answers to the questions
+  answer <run> --file answers.json | --skip     Record the person's answers to the questions: a JSON
+                                                array with one entry per question (the number of the
+                                                choice they picked, a string with their own words, or
+                                                "" for a question they skipped)
   retry <run> [--project-agents] [--no-enhance] Give the unfinished steps of a failed run fresh tries
   regenerate <run> [--outcome prompt|ideation]  Write the run's ending again from the same reviews,
                                                 or its other ending (one task, no new reviews; a run
