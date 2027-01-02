@@ -5611,8 +5611,7 @@ function parseAnswers(text, questions, choices) {
   }
   if (raw && typeof raw === "object" && !Array.isArray(raw) && Array.isArray(raw.answers)) raw = raw.answers;
   if (!Array.isArray(raw)) throw new UsageError("The answers must be a JSON array.");
-  const byPlace = (a) => typeof a === "string" || typeof a === "number";
-  if (raw.every(byPlace) && raw.length > questions.length) throw new UsageError(`There are ${raw.length} answers for ${questions.length} questions.`);
+  if (raw.length > questions.length) throw new UsageError(`There are ${raw.length} answers for ${questions.length} questions.`);
   return raw.map((a, i) => {
     if (typeof a === "string") return { question: questions[i] ?? "", answer: a.trim() };
     if (typeof a === "number") return pickedAnswer(i, a, questions, choices);

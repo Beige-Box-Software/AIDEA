@@ -233,6 +233,30 @@ test("a pick the question does not offer is refused, and nothing is recorded", (
   }
 });
 
+test("more answers than questions are refused in every form of entry, and nothing is recorded", () => {
+  const t = tempHome();
+  try {
+    const { step, run, opts } = toQuestions(t.dir, t.env);
+    const file = String(step.answers_file);
+    const extra = { question: "A question the run never asked?", answer: "yes" };
+    const tooMany: unknown[][] = [
+      [1, "orders.csv", "one too many"],
+      // An entry that names its own question is still one entry: it cannot add an answer past the questions asked.
+      [1, "orders.csv", extra],
+      [{ question: EXPORT_Q, answer: "Leave them out." }, { question: NAME_Q, answer: "orders.csv" }, extra],
+    ];
+    for (const answers of tooMany) {
+      fs.writeFileSync(file, JSON.stringify(answers));
+      const r = cli("bin-skill", ["answer", run, "--file", file], opts);
+      assert.equal(r.status, 2, JSON.stringify(answers) + r.stderr);
+      assert.match(r.stderr, /There are 3 answers for 2 questions/);
+      assert.ok(!fs.existsSync(path.join(run, "enhance/answers.json")), JSON.stringify(answers));
+    }
+  } finally {
+    t.cleanup();
+  }
+});
+
 test("a string in the answers file is the person's own words, also when it looks like a pick", () => {
   const t = tempHome();
   try {

@@ -260,6 +260,7 @@ function cleanChoices(value: unknown): QuestionChoice[] {
   const labels = new Set<string>();
   for (const [i, item] of value.entries()) {
     const c = item as { label?: unknown; description?: unknown } | null;
+    // oneLine() marks a cut with one more character, so a label over the limit is longer than the limit here and fails the check below.
     const label = choiceText(c?.label, MAX_CHOICE_LABEL_CHARS);
     const description = choiceText(c?.description, MAX_CHOICE_DESCRIPTION_CHARS - 1);
     const usable = label !== "" && label.length <= MAX_CHOICE_LABEL_CHARS && !labels.has(label.toLowerCase()) && !LINK_IN_CHOICE.test(label) && !LINK_IN_CHOICE.test(description);

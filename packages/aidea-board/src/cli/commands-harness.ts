@@ -335,8 +335,8 @@ function parseAnswers(text: string, questions: string[], choices: QuestionChoice
   }
   if (raw && typeof raw === "object" && !Array.isArray(raw) && Array.isArray((raw as { answers?: unknown }).answers)) raw = (raw as { answers: unknown[] }).answers;
   if (!Array.isArray(raw)) throw new UsageError("The answers must be a JSON array.");
-  const byPlace = (a: unknown) => typeof a === "string" || typeof a === "number";
-  if (raw.every(byPlace) && raw.length > questions.length) throw new UsageError(`There are ${raw.length} answers for ${questions.length} questions.`);
+  // One entry per question at most, also for an entry that names its own question.
+  if (raw.length > questions.length) throw new UsageError(`There are ${raw.length} answers for ${questions.length} questions.`);
   // Each entry is read by its own form, so a message about a bad entry names that entry.
   return raw.map((a, i) => {
     if (typeof a === "string") return { question: questions[i] ?? "", answer: a.trim() };
