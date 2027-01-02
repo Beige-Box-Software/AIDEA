@@ -1,0 +1,868 @@
+{
+ "q1": {
+  "cur": {
+   "questions": [
+    "When a closure catches a booking that has been paid for, should the system give the money back automatically, keep it as credit for another visit, or leave each one for you to decide?",
+    "Should people whose booking is caught by a closure be offered another time to move it to, or should the booking only be cancelled?",
+    "When you put a closure in, should the system cancel the bookings and tell people straight away, or first show you what it will do and wait for you to confirm?",
+    "How should the system let people know about a closure: by email, by text message, or both?",
+    "Does a closure always shut the whole site, or do you need to close only part of it, such as the water when it is fouled while the rest stays open?",
+    "When the boiler goes and you do not know when you will reopen, do you want to put in an end time and extend it later, or leave the closure open until you end it?",
+    "Should a party booking caught by a closure be handled like any other booking, or held back for one of you to ring and rearrange?",
+    "Who should be allowed to put a closure in: any member of staff, or only a manager?"
+   ],
+   "answers": [
+    "When a closure cancels a swim or a lane that someone paid for, we do not give the money back. They get the amount as credit on their account, to use on anything we sell.",
+    "It depends on the booking: a lesson in a term's course that is lost to a closure is not refunded or credited, the class gets one more lesson added at the end of its term on its usual day and time, and a private hire is never cancelled by the system but flagged for me to ring the organiser, because we nearly always move it to another date. Whether an ordinary swim or lane is offered another time, I have no strong view, so use your judgement there.",
+    "I have no strong view on that, use your judgement.",
+    "I have no strong view on that, use your judgement.",
+    "We have two pools, the main pool and the small teaching pool, and a closure is nearly always for just one of them. Whatever is booked in the other pool carries on as normal.",
+    "When we close we hardly ever know when we will reopen. Only what starts in the next two hours should be cancelled straight away, and anything later stays booked until we either reopen or push the closure on.",
+    "A private hire, such as a birthday party or the swimming club's evening, must never be cancelled by the system. It should be flagged for me to ring the organiser, because we nearly always move it to another date.",
+    "I have no strong view on that, use your judgement."
+   ]
+  },
+  "one": {
+   "questions": [
+    "Once you have entered a closure, should the system cancel the bookings, send the messages and return the money straight away, or should it first show you the list of everything affected and wait for you to confirm?",
+    "When a closure cancels a booking that has been paid for, what should happen to the money as the normal case: a refund to the way the person paid, a credit they can use on a later booking, or an offer to move the booking to another date?",
+    "For anything people pay for in a block or by the month, such as a course of lessons or a membership, what should a person get for a session lost to a closure: part of their money back, a make-up session, or nothing?",
+    "Should a party booking be handled in the same automatic way as every other booking, or should it be kept out of the automatic handling and put in front of you as a booking to ring personally?",
+    "A closure at short notice may have to reach people within the hour. Is an email enough, or do you want a text message sent as well?",
+    "Does a closure always shut the whole site, or do you need to be able to close only part of it, for example the pool while everything else stays open?",
+    "You will not always know when you can reopen. Should every closure have an end date and time that you can extend later, or should you be able to leave it open until you say the site is open again?",
+    "Who should be allowed to enter a closure: any member of staff who can use the booking system, or only a manager?"
+   ],
+   "answers": [
+    "I have no strong view on that, use your judgement.",
+    "When a closure cancels a swim or a lane that someone paid for, we do not give the money back. They get the amount as credit on their account, to use on anything we sell.",
+    "A lesson in a term's course that is lost to a closure is not refunded or credited; that class gets one more lesson added at the end of its term, on its usual day and time. For a membership I have no strong view, so use your judgement there.",
+    "A private hire, such as a birthday party or the swimming club's evening, must never be cancelled by the system. It should be flagged for me to ring the organiser, because we nearly always move it to another date.",
+    "I have no strong view on that, use your judgement.",
+    "We have two pools, the main pool and the small teaching pool, and a closure is nearly always for just one of them. Whatever is booked in the other pool carries on as normal.",
+    "When we close we hardly ever know when we will reopen. Only what starts in the next two hours should be cancelled straight away, and anything later stays booked until we either reopen or push the closure on.",
+    "I have no strong view on that, use your judgement."
+   ]
+  },
+  "plain8": {
+   "questions": [
+    "When a booking is cancelled because of a closure, what should happen to the money the person paid: an automatic refund to the card or account they paid with, a credit they can use on a later booking, or should they be asked which they want?",
+    "When you save a closure, should the system cancel the bookings, send the messages and return the money straight away, or first show you the list of everything it affects and wait for one of you to confirm?",
+    "Do you need to be able to close only part of the site, for example one pool while another pool or the gym stays open, or does a closure always shut everything?",
+    "When you put a closure in, do you usually know when you will reopen, or does it need to run until further notice and keep dealing with bookings until you tell it you are open again?",
+    "Should a party booking be dealt with in the same way as every other booking, or should the system hold it back and put it in front of one of you to ring and rearrange in person?",
+    "For anything people pay for as a block or by a regular fee, such as a term of lessons or a membership, what should they get for a session lost to a closure: part of their money back, a replacement session, or nothing?",
+    "How should people be told about a closure: by email, by text message, or both?",
+    "Who should be allowed to put a closure in, given that it returns money: any member of staff, or only named people such as the managers?"
+   ],
+   "answers": [
+    "When a closure cancels a swim or a lane that someone paid for, we do not give the money back. They get the amount as credit on their account, to use on anything we sell.",
+    "I have no strong view on that, use your judgement.",
+    "We have two pools, the main pool and the small teaching pool, and a closure is nearly always for just one of them. Whatever is booked in the other pool carries on as normal.",
+    "When we close we hardly ever know when we will reopen. Only what starts in the next two hours should be cancelled straight away, and anything later stays booked until we either reopen or push the closure on.",
+    "A private hire, such as a birthday party or the swimming club's evening, must never be cancelled by the system. It should be flagged for me to ring the organiser, because we nearly always move it to another date.",
+    "A lesson in a term's course that is lost to a closure is not refunded or credited; that class gets one more lesson added at the end of its term, on its usual day and time. For a membership I have no strong view, so use your judgement there.",
+    "I have no strong view on that, use your judgement.",
+    "I have no strong view on that, use your judgement."
+   ]
+  }
+ },
+ "q2": {
+  "cur": {
+   "questions": [
+    "Do you want to track each container individually, by its own number or label, or only count how many of each kind each pub is holding?",
+    "If a pub sits on a container for months or it never comes home, is there a point at which the pub loses that deposit for good?",
+    "When containers go out to a pub, should the deposit be added to the bill for that delivery, or charged separately from it?",
+    "When a container comes home, should the pub get its deposit back as a credit against what it next owes you, or as money paid back?",
+    "How much deposit should a pub pay on each container that goes out?",
+    "For containers that pubs are already holding on the day this starts, should those pubs be charged a deposit on them, or only on containers that go out from then on?",
+    "Does every pub pay the deposit, or are some pubs exempt?",
+    "If a container comes home damaged beyond use, does the pub still get its deposit back?"
+   ],
+   "answers": [
+    "I have no strong view on that, use your judgement.",
+    "Yes. A cask that is still out 12 weeks after it was delivered is treated as lost and we keep the deposit, and if it turns up after that the pub gets nothing back.",
+    "It has to sit on the invoice, apart from the beer and added after the VAT is worked out, because our accountant says no VAT goes on the deposit.",
+    "I have no strong view on that, use your judgement.",
+    "The deposit is for our steel casks only; our kegs are one-way plastic ones that the pub throws away, so they carry no deposit. On the amount: I have no strong view on that, use your judgement.",
+    "Charge them on the start day. Every pub is to be charged the deposit on the casks it is already holding, so that every cask out there has a deposit behind it from the first day.",
+    "On the day this starts, every pub is to be charged the deposit on the casks it is already holding, so that every cask out there has a deposit behind it. On exempting or switching it off for a particular pub: I have no strong view on that, use your judgement.",
+    "I have no strong view on that, use your judgement."
+   ]
+  },
+  "one": {
+   "questions": [
+    "How much is the deposit: one amount for every container (please say how much), or a different amount for each type or size of container?",
+    "Should the deposit be its own line on the invoice a pub already gets for a delivery, with the refund taken off a later invoice, or should it be charged and paid back separately from your invoices?",
+    "Should the software follow each container one by one by its own number, or is it enough to count how many of each type each pub is holding?",
+    "On the day this starts, some containers will already be out at pubs. Should those pubs be charged a deposit for them, or does the deposit apply only to containers that go out from that day on?",
+    "At what moment does a container count as returned and the deposit go back: when your driver collects it from the pub, or when someone checks it in at your site?",
+    "When a container does not come back, does the pub lose the deposit automatically after a set number of days (please say how many), or only when you decide it yourself for that container?",
+    "Does every pub pay the deposit, or do you need to be able to switch it off for particular pubs?",
+    "Should the deposit be charged with VAT or without it? If you are not sure, say so, and it will be left as a question for your accountant."
+   ],
+   "answers": [
+    "The deposit is for our steel casks only; our kegs are one-way plastic ones that the pub throws away, so they carry no deposit. On the amount: I have no strong view on that, use your judgement.",
+    "The deposit has to sit on the invoice, apart from the beer and added after the VAT is worked out, because our accountant says no VAT goes on it. On how the pub gets it back: I have no strong view on that, use your judgement.",
+    "I have no strong view on that, use your judgement.",
+    "Charge them on the start day. Every pub is to be charged the deposit on the casks it is already holding, so that every cask out there has a deposit behind it from the first day.",
+    "Only when it has been checked in at the brewery yard as one of ours. The driver picking it up is not enough, because he often brings back other breweries' casks by mistake.",
+    "Automatically after a set time: a cask that is still out 12 weeks after it was delivered is treated as lost and we keep the deposit. If it turns up after that, the pub gets nothing back.",
+    "On the day this starts, every pub is to be charged the deposit on the casks it is already holding, so that every cask out there has a deposit behind it. On exempting or switching it off for a particular pub: I have no strong view on that, use your judgement.",
+    "Without VAT. Our accountant says no VAT goes on the deposit, because it is money we hand back; it has to sit on the invoice apart from the beer, added after the VAT is worked out."
+   ]
+  },
+  "plain8": {
+   "questions": [
+    "How much should the deposit be: the same amount for every container, or a different amount for each kind or size of container? Please give the amount or amounts.",
+    "How should a pub pay the deposit and get it back? For example: as its own line on the invoice for the delivery, then taken off a later invoice once the container is back; or as a separate running balance for each pub that you settle from time to time; or another way.",
+    "Should the software follow each container one by one, using a number or label that is already on it, or only keep a count of how many of each kind each pub is holding? If your containers carry no numbers or labels today, please say so.",
+    "On the day this starts, pubs will already be holding containers that no deposit was paid on. What should happen with those: leave them with no deposit and give no refund when they come back, charge the pub a deposit for them on the start day, or something else?",
+    "When a container does not come back, when does the pub lose its deposit? For example: automatically after a set time (please say how long), or only when you decide it yourself for that pub or container.",
+    "What should count as a container having come home, so that the deposit goes back: the moment your driver collects it from the pub, or the moment someone checks it in at your own premises?",
+    "Should every pub pay the deposit, or do you need to be able to switch it off for certain customers?",
+    "Has your accountant told you whether VAT should be charged on the deposit? If so, what did they say? If you have not asked them yet, please say so."
+   ],
+   "answers": [
+    "The deposit is for our steel casks only; our kegs are one-way plastic ones that the pub throws away, so they carry no deposit. On the amount: I have no strong view on that, use your judgement.",
+    "The deposit has to sit on the invoice, apart from the beer and added after the VAT is worked out, because our accountant says no VAT goes on it. On how the pub gets it back: I have no strong view on that, use your judgement.",
+    "I have no strong view on that, use your judgement.",
+    "Charge them on the start day. Every pub is to be charged the deposit on the casks it is already holding, so that every cask out there has a deposit behind it from the first day.",
+    "Automatically after a set time: a cask that is still out 12 weeks after it was delivered is treated as lost and we keep the deposit. If it turns up after that, the pub gets nothing back.",
+    "Only when it has been checked in at the brewery yard as one of ours. The driver picking it up is not enough, because he often brings back other breweries' casks by mistake.",
+    "On the day this starts, every pub is to be charged the deposit on the casks it is already holding, so that every cask out there has a deposit behind it. On exempting or switching it off for a particular pub: I have no strong view on that, use your judgement.",
+    "Yes. Our accountant says no VAT goes on the deposit, because it is money we hand back; it has to sit on the invoice apart from the beer, added after the VAT is worked out."
+   ]
+  }
+ },
+ "q3": {
+  "cur": {
+   "questions": [
+    "When a student wants to catch up a missed lesson, who makes the booking in the system: the student, your office, or either of them?",
+    "Which other classes may a student join to catch up a missed lesson: only a class on the same course as their own, or any class you run?",
+    "Does every missed lesson earn a catch-up, or only one the student told you about before the lesson?",
+    "When a student knows they will be travelling, may they take the catch-up evening before the lesson they are going to miss, or only after it?",
+    "May a student who is catching up join a class that is already full?",
+    "Is there a limit on how many missed lessons one student may catch up, for example a number per term?",
+    "Is there a deadline by which a missed lesson must be caught up, after which the catch-up is lost?",
+    "If a student books a catch-up evening and then does not turn up, is that catch-up used up, or may they book another?"
+   ],
+   "answers": [
+    "Only the office: students do not log in to anything, they ring, email or ask at the front desk and the office does it for them.",
+    "A make-up has to be in a class of the same language, at the student's own level or the level just below it, never a higher one.",
+    "Only a lesson where the student told the office they would be away before that lesson started. Someone who just does not turn up gets nothing.",
+    "Yes, they can take it before: a make-up may be taken up to two weeks before the missed lesson when the student knows in advance they will be away, or within three weeks after it.",
+    "We sell ten places in a class but the rooms seat twelve, so a visitor does not need a free place among the ten. What we will not have is more than two visitors in the same lesson.",
+    "Each student gets two make-up lessons a term free. Any beyond that are allowed but cost 15 euros each, added to what they owe us.",
+    "A make-up must be taken within three weeks after the missed lesson, or up to two weeks before it when the student knows in advance they will be away. Once the three weeks have passed it is lost.",
+    "If they book a make-up and do not come, it is used up and they cannot book another for that missed lesson. They can cancel without losing it up to 6 pm the day before."
+   ]
+  },
+  "one": {
+   "questions": [
+    "Who books a catch-up lesson: the student themselves, or only your office staff on the student's behalf?",
+    "Which classes may a student join to catch up: only a class that teaches the same lesson they missed, any class at the same level, or any class at all?",
+    "May a visitor join a class that is already full, or is there a limit on how many visitors one class takes in an evening?",
+    "What counts as a missed lesson that can be caught up: any absence marked on the register, or only an absence the student told you about beforehand?",
+    "By when must a missed lesson be caught up: within the same term, within a set number of weeks, or is there no deadline?",
+    "Is there a maximum number of catch-up lessons a student may have in one term, and if so, how many?",
+    "If a student books a catch-up and then cancels or does not turn up, may they book another catch-up for the same missed lesson?",
+    "Who should see the overview of what each student has missed and caught up: office staff only, teachers as well, or also the students themselves?"
+   ],
+   "answers": [
+    "Only the office: students do not log in to anything, they ring, email or ask at the front desk and the office does it for them.",
+    "A make-up has to be in a class of the same language, at the student's own level or the level just below it, never a higher one.",
+    "We sell ten places in a class but the rooms seat twelve, so a visitor does not need a free place among the ten. What we will not have is more than two visitors in the same lesson.",
+    "Only a lesson where the student told the office they would be away before that lesson started. Someone who just does not turn up gets nothing.",
+    "A make-up must be taken within three weeks after the missed lesson, or up to two weeks before it when the student knows in advance they will be away. Once the three weeks have passed it is lost.",
+    "Each student gets two make-up lessons a term free. Any beyond that are allowed but cost 15 euros each, added to what they owe us.",
+    "If they book a make-up and do not come, it is used up and they cannot book another for that missed lesson. They can cancel without losing it up to 6 pm the day before.",
+    "We in the office should see it: the two office staff and I use the system at the front desk. Teachers only open it on a classroom tablet to take the register, and students do not log in to anything."
+   ]
+  },
+  "plain8": {
+   "questions": [
+    "Who should be able to make a catch-up booking: office staff only, teachers as well, or the students themselves?",
+    "Which classes may a student join to catch up: only a class teaching the same lesson they missed, any class of the same course and level, or any class the person booking chooses?",
+    "When the other class is already full, should the system refuse the booking, or allow a set number of visitors on top of the class's normal size? If it should allow them, how many visitors per evening?",
+    "May a catch-up be booked ahead of time for a lesson the student knows they will miss, or only after the teacher has marked them absent?",
+    "Is there a limit on how many lessons one student may catch up in a course or term? If so, what is the number?",
+    "By when must a missed lesson be caught up: before the student's current course or term ends, within a set number of weeks of the missed lesson, or with no deadline?",
+    "If a student books a catch-up and then does not turn up to it, is that missed lesson lost, or may they book another catch-up for it?",
+    "Who should be able to see what a student has missed and caught up: office staff only, the student's own teacher as well, or the student too?"
+   ],
+   "answers": [
+    "Only the office: students do not log in to anything, they ring, email or ask at the front desk and the office does it for them. Teachers only open the system on a classroom tablet to take the register.",
+    "A make-up has to be in a class of the same language, at the student's own level or the level just below it, never a higher one.",
+    "We sell ten places in a class but the rooms seat twelve, so a visitor does not need a free place among the ten. What we will not have is more than two visitors in the same lesson.",
+    "It can be booked ahead: a make-up may be taken up to two weeks before the missed lesson when the student knows in advance they will be away, or within three weeks after it. Either way the student must have told the office they would be away before that lesson started.",
+    "Each student gets two make-up lessons a term free. Any beyond that are allowed but cost 15 euros each, added to what they owe us.",
+    "A make-up must be taken within three weeks after the missed lesson, or up to two weeks before it when the student knows in advance they will be away. Once the three weeks have passed it is lost.",
+    "If they book a make-up and do not come, it is used up and they cannot book another for that missed lesson. They can cancel without losing it up to 6 pm the day before.",
+    "We in the office should see it: the two office staff and I use the system at the front desk. Teachers only open it on a classroom tablet to take the register, and students do not log in to anything."
+   ]
+  }
+ },
+ "q4": {
+  "cur": {
+   "questions": [
+    "When the seats on the new performance cost more or less than the ones originally booked, what should happen to the difference (for example charge or refund it, keep it as credit, or not allow the move)?",
+    "In the takings figures, should the money for a moved booking count against the new performance from then on, or stay against the performance it was first sold for?",
+    "When a customer with several tickets on one booking wants to move only some of them, should that be allowed, or does the whole booking always move together?",
+    "Should a booking only move to another night of the same show, or to a performance of any show you have on sale?",
+    "Do you want to charge the customer a fee for moving a booking to another performance?",
+    "Should it be possible to move a booking after the performance originally booked has already started or passed?",
+    "When moving a booking, should the person on the phone pick the new seats by hand, or should the system offer the same or nearest seats on the new night?",
+    "Should the fresh tickets go to the customer the same way the originals did, or should the person on the phone choose each time?"
+   ],
+   "answers": [
+    "If the new night costs more than the old one, the customer pays the extra. If it costs less, we do not give anything back.",
+    "I have no strong view on that, use your judgement.",
+    "That should be allowed. Very often only part of a party can't come, so we need to move some of the tickets in a booking and leave the rest where they are.",
+    "To any performance of anything we have on sale, not just the same show. Otherwise someone who is away for the whole run just asks for a refund.",
+    "Yes, we charge £2 for every ticket that is moved, taken at the time of the swap.",
+    "No. A swap has to be made at least 24 hours before the performance that was originally booked, and after that the ticket stands.",
+    "I have no strong view on that, use your judgement.",
+    "I have no strong view on that, use your judgement."
+   ]
+  },
+  "one": {
+   "questions": [
+    "If the seats on the new night cost a different amount from what the customer already paid, what should happen to the difference? For example: take the extra and refund any shortfall, take the extra but never refund, or only allow a move to seats at the same price.",
+    "Do you want to charge a fee for moving a booking? If so, how much, and is it per booking or per ticket?",
+    "Should a booking only be movable to another performance of the same show, or to any show you have on sale?",
+    "Is there a cut-off for moving a booking? For example, can it still be moved once the original performance has started or has already taken place?",
+    "Must the whole booking move together, or should staff be able to move some of its tickets and leave the rest on the original night?",
+    "How should the new seats be chosen: should staff pick them on the seating plan every time, or should the system offer the same seats on the new night when they are free?",
+    "In the takings figures, how should a moved booking appear? For example: the money moves from the old performance to the new one and stays on the day it was first paid, with no refund and no new sale recorded, or something different.",
+    "How should the customer get the fresh tickets: emailed automatically, printed at the box office, or sent the same way as the original booking?"
+   ],
+   "answers": [
+    "If the new night costs more than the old one, the customer pays the extra. If it costs less, we do not give anything back.",
+    "Yes, £2 for every ticket that is moved, so it is per ticket, and it is taken at the time of the swap.",
+    "To any performance of anything we have on sale, not just the same show. Otherwise someone who is away for the whole run just asks for a refund.",
+    "Yes. A swap has to be made at least 24 hours before the performance that was originally booked, and after that the ticket stands.",
+    "Staff should be able to move just some of them. Very often only part of a party can't come, so we need to move some of the tickets in a booking and leave the rest where they are.",
+    "I have no strong view on that, use your judgement.",
+    "I have no strong view on that, use your judgement.",
+    "I have no strong view on that, use your judgement."
+   ]
+  },
+  "plain8": {
+   "questions": [
+    "Must a move always take every ticket in the booking, or should staff be able to move just some of the tickets and leave the rest on the original night?",
+    "Can a booking be moved only to another performance of the same show, or to any performance of any show you have on sale?",
+    "What is the latest a booking can be moved: right up until the original performance starts, a set time before it (how long?), or even after it has already taken place?",
+    "If the seats on the new night cost more than the customer originally paid, must they pay the difference before the move goes through, or do you move them without charging extra?",
+    "If the seats on the new night cost less than the customer originally paid, do they get the difference back as a refund, as credit to spend with you later, or not at all?",
+    "Do you want to charge a fee for moving a booking, and if so how much, and is it per ticket or per booking?",
+    "In the takings figures, should the original payment stay on the day it was first taken, with the day of the move showing only any extra paid, any fee and any money given back, or do you want a move to show in some other way?",
+    "How should the customer receive the fresh tickets: the same way their original tickets were sent, or should the staff member choose each time (for example email, post, or collection at the box office)?"
+   ],
+   "answers": [
+    "Staff should be able to move just some of them. Very often only part of a party can't come, so we need to move some of the tickets in a booking and leave the rest where they are.",
+    "To any performance of anything we have on sale, not just the same show. Otherwise someone who is away for the whole run just asks for a refund.",
+    "A set time before it: a swap has to be made at least 24 hours before the performance that was originally booked. After that the ticket stands.",
+    "If the new night costs more than the old one, the customer pays the extra.",
+    "Not at all. If the new night costs less, we do not give anything back.",
+    "Yes, £2 for every ticket that is moved, so it is per ticket, and it is taken at the time of the swap.",
+    "I have no strong view on that, use your judgement.",
+    "I have no strong view on that, use your judgement."
+   ]
+  }
+ },
+ "q5": {
+  "cur": {
+   "questions": [
+    "For the one invoice on a production, is the price each costume's normal hire price added up, that total less a discount for the number hired, or one price agreed for the whole show?",
+    "Should a production booking be in the name of the school or society with the teacher as the contact, or stay under the teacher's name as now?",
+    "When a show is booked, do all thirty or forty costumes always share the same hire dates, or must some costumes on the same production be booked to go out or come back on different days?",
+    "When a show comes back with a few costumes missing, should staff be able to check in what has arrived and leave the rest outstanding on the same booking?",
+    "When a big show goes out or comes back and things get missed, what is it that gets missed today: whole costumes, accessories, return dates or charges?",
+    "When a big show goes out, should staff confirm each costume one by one against the booking, or mark the whole booking as out in one step?",
+    "Shows that are already out as separate hires under a teacher's name: should they be gathered into production bookings, or left as they are until they come back?",
+    "Against each costume on a production, do you need to record which character or cast member it is for, or only which show it belongs to?"
+   ],
+   "answers": [
+    "A production is charged by the week, not by the day: each costume's normal hire price for the first week and half that price for each week after. Part of a week counts as a whole week.",
+    "I have no strong view on that, use your judgement.",
+    "They do not all come back together: groups always take a few more costumes than they need and bring the spares back after the dress rehearsal. Anything returned within three days of collection is not charged for.",
+    "They do not all come back together: groups always take a few more costumes than they need and bring the spares back after the dress rehearsal. Anything returned within three days of collection is not charged for.",
+    "I have no strong view on that, use your judgement.",
+    "I have no strong view on that, use your judgement.",
+    "About a dozen shows for this term are already in the system as separate hires. They must be gathered into productions without anyone typing them in again, and they keep the prices that were quoted.",
+    "What I asked for is to be able to see what is out for which show."
+   ]
+  },
+  "one": {
+   "questions": [
+    "Who should a production booking belong to: the school or society itself, with the teacher as the contact person, or the teacher as the customer, as now?",
+    "Should the one invoice list every costume with its own price, or show one agreed price for the whole production?",
+    "Do all the costumes on a production always go out and come back on the same dates, or do you need different dates for some costumes on the same booking?",
+    "When a show comes back in several lots, should you be able to mark each costume as returned while the booking stays open for the costumes that are still out?",
+    "If costumes are added, removed or swapped after the invoice has gone out, for example after a fitting, should that same invoice be corrected, or should the change be invoiced separately?",
+    "When a costume on a production comes back late, damaged or not at all, should the charge go on the production's invoice or on a separate one?",
+    "What should happen to shows that are already out as separate hires: leave them as they are, or be able to gather those existing hires into one production booking?"
+   ],
+   "answers": [
+    "I have no strong view on that, use your judgement.",
+    "A production is charged by the week, not by the day: each costume's normal hire price for the first week and half that price for each week after. Part of a week counts as a whole week.",
+    "They do not all come back together: groups always take a few more costumes than they need and bring the spares back after the dress rehearsal. Anything returned within three days of collection is not charged for.",
+    "They do not all come back together: groups always take a few more costumes than they need and bring the spares back after the dress rehearsal. Anything returned within three days of collection is not charged for.",
+    "I asked for a whole production on one booking with one invoice. Groups always take a few more costumes than they need and bring the spares back after the dress rehearsal, and anything returned within three days of collection is not charged for.",
+    "I asked for a whole production on one booking with one invoice. When a production is late back, the charge is a flat £20 for each day that anything is still out, and the usual late fee on every costume is not charged.",
+    "About a dozen shows for this term are already in the system as separate hires. They must be gathered into productions without anyone typing them in again, and they keep the prices that were quoted."
+   ]
+  },
+  "plain8": {
+   "questions": [
+    "Who should a production booking and its invoice be made out to: the school or society itself, with the teacher as the contact, or the teacher as a person, as now?",
+    "Do all the costumes on a production booking share one hire period, or does each costume need its own out and back dates (for example, lead costumes that go out early for fittings)?",
+    "Do a show's costumes always go out and come back together, or must the booking allow some to go out or come back on different days and stay open until the last one is returned?",
+    "How should the invoice total be worked out: each costume at its normal hire price, added up, or a special price for the production (for example a discount or one agreed figure)?",
+    "Do schools and societies pay when the costumes go out, as an individual customer does, or must the costumes be able to go out with the invoice still unpaid and the payment recorded later?",
+    "After the invoice has been sent, if a costume is added or dropped, or one comes back late, damaged or not at all, should that change the same invoice, or go on a separate invoice or credit?",
+    "For shows that are already out as separate hires under a teacher's name, do you want to be able to gather those into a production booking, or will this be used only for new bookings?",
+    "When a show comes back, how do you want to check it in: mark the whole booking as returned and then flag the costumes that are missing or damaged, or confirm every costume one at a time?"
+   ],
+   "answers": [
+    "I have no strong view on that, use your judgement.",
+    "Nothing goes out early for a fitting: the group comes in about three weeks before the show, and from the fitting day nobody else may hire the costumes they choose, even though they stay in the shop until collection. They do not all come back together, because groups always take a few more costumes than they need and bring the spares back after the dress rehearsal.",
+    "They do not all come back together: groups always take a few more costumes than they need and bring the spares back after the dress rehearsal. Anything returned within three days of collection is not charged for.",
+    "A production is charged by the week, not by the day: each costume's normal hire price for the first week and half that price for each week after. Part of a week counts as a whole week.",
+    "A production pays one deposit of £150 for the whole booking, however many costumes are on it, and the usual deposit on each costume is not taken.",
+    "I asked for a whole production on one booking with one invoice. Spares brought back within three days of collection are not charged for, and a late production is charged a flat £20 for each day that anything is still out, not the usual late fee on every costume.",
+    "About a dozen shows for this term are already in the system as separate hires. They must be gathered into productions without anyone typing them in again, and they keep the prices that were quoted.",
+    "I have no strong view on that, use your judgement."
+   ]
+  }
+ },
+ "q6": {
+  "cur": {
+   "questions": [
+    "When a patient with a block has an appointment, should a session come off the block when the appointment is booked, or only once they have attended it?",
+    "When a patient still has prepaid sessions left and the desk tries to take payment for a session, should the system refuse the charge, or warn and let the desk go ahead?",
+    "Can the six sessions in a block be used for any kind of appointment you offer, or only for one particular kind?",
+    "If a patient with a block misses an appointment without notice, does that use up one of their sessions?",
+    "For patients who have sessions left on a paper card today, should the desk enter those remaining sessions into the system, or should the paper cards be used up as they are?",
+    "Does a block run out if the six sessions are not used within a certain time, or does it last until all six are used?",
+    "If a patient asks for their money back on sessions they have not used, do you give a refund?",
+    "If a session is counted off a block by mistake, can anyone at the desk put it back, or only certain people?"
+   ],
+   "answers": [
+    "As I said in the request, it should count the sessions down as they're used. If someone doesn't turn up, or cancels with less than 24 hours' notice, that counts as a session used too, and cancelling earlier than that costs them nothing.",
+    "I have no strong view on that, use your judgement.",
+    "Only one kind: a block covers ordinary 30-minute follow-up sessions. The first assessment, hour-long sessions and shockwave are always paid for separately at the normal price, even when the patient has a block running.",
+    "Yes. If someone doesn't turn up, or cancels with less than 24 hours' notice, that counts as a session used from their block; cancelling earlier than that costs them nothing.",
+    "I have no strong view on that, use your judgement.",
+    "It runs out. A block lasts six months from the day the first session is used, not from the day it was bought, and after that any sessions left on it are lost.",
+    "Yes. We charge the sessions they've had at the normal single price and refund whatever is left of what they paid, so they don't keep the discount on a block they didn't finish.",
+    "I have no strong view on that, use your judgement."
+   ]
+  },
+  "one": {
+   "questions": [
+    "When should a session come off a patient's block: when the appointment is booked, when the patient turns up for it, or when the desk closes the visit at payment?",
+    "If a patient misses an appointment or cancels late, does that use up one of their block sessions, or does the session stay on the block?",
+    "Can a block be used for any appointment you offer, or only for certain appointment types or practitioners?",
+    "Do blocks expire? If they do, how long after purchase, and what should happen to the sessions left when the time runs out?",
+    "If a patient stops partway through a block and asks for money back, do you refund the unused sessions, and how do you work out the amount given that the sixth session was free?",
+    "When the desk starts to take payment for a session that a block already covers, should the system refuse the charge outright, or warn the desk and let a staff member go ahead with a reason?",
+    "How should the sessions patients still have on paper cards get into the system: should desk staff be able to enter an existing block with some sessions already used and no new payment?",
+    "Who is allowed to correct a patient's remaining sessions by hand when a mistake is found: anyone at the desk, or only a manager?"
+   ],
+   "answers": [
+    "As I said in the request, it should count the sessions down as they're used. If someone doesn't turn up, or cancels with less than 24 hours' notice, that counts as a session used too, and cancelling earlier than that costs them nothing.",
+    "It uses one up. If someone doesn't turn up, or cancels with less than 24 hours' notice, that counts as a session used from their block; cancelling earlier than that costs them nothing.",
+    "Only ordinary 30-minute follow-up sessions: the first assessment, hour-long sessions and shockwave are always paid for separately at the normal price, even when the patient has a block running. On practitioners I have no strong view, use your judgement.",
+    "Yes, but not from purchase. A block lasts six months from the day the first session is used, and after that any sessions left on it are lost.",
+    "Yes. We charge the sessions they've had at the normal single price and refund whatever is left of what they paid, so they don't keep the discount on a block they didn't finish.",
+    "I have no strong view on that, use your judgement.",
+    "I have no strong view on that, use your judgement.",
+    "I have no strong view on that, use your judgement."
+   ]
+  },
+  "plain8": {
+   "questions": [
+    "When should a session come off a patient's block: when the appointment is booked, when the patient is marked as having attended, or when the desk closes the visit at the point where payment would normally be taken?",
+    "If a patient with a block misses an appointment or cancels late, does that use up one of their sessions, never use one up, or should the desk decide each time?",
+    "Can a block be used for any kind of appointment with any practitioner, or only for the kind of session (or the practitioner) it was sold for? If only for some, please say which.",
+    "When the desk tries to take payment for a session that the patient's block already covers, should the system refuse outright, or warn and let the desk carry on after giving a reason?",
+    "Do blocks expire? If they do, how long after the date of sale?",
+    "Is six sessions for the price of five the only block you sell, always priced at five times that session's normal price, or do you need to set up other block sizes and prices yourselves?",
+    "Do you want the blocks on the current paper cards carried over into the system? That would mean staff can record a block as already paid for, with fewer than six sessions left and no new payment taken.",
+    "If a patient asks for money back on a part-used block, what is your rule: no refunds, a refund of the price paid minus the used sessions at the full single-session price, or something else?"
+   ],
+   "answers": [
+    "As I said in the request, it should count the sessions down as they're used. If someone doesn't turn up, or cancels with less than 24 hours' notice, that counts as a session used too, and cancelling earlier than that costs them nothing.",
+    "Yes, it uses one up. If someone doesn't turn up, or cancels with less than 24 hours' notice, that counts as a session used from their block; cancelling earlier than that costs them nothing.",
+    "Only ordinary 30-minute follow-up sessions: the first assessment, hour-long sessions and shockwave are always paid for separately at the normal price, even when the patient has a block running. On practitioners I have no strong view, use your judgement.",
+    "I have no strong view on that, use your judgement.",
+    "Yes, but not from the date of sale. A block lasts six months from the day the first session is used, and after that any sessions left on it are lost.",
+    "As I said in the request, we sell blocks of six sessions for the price of five, paid up front. I didn't ask for any other sizes or prices.",
+    "I have no strong view on that, use your judgement.",
+    "We do refund. We charge the sessions they've had at the normal single price and refund whatever is left of what they paid, so they don't keep the discount on a block they didn't finish."
+   ]
+  }
+ },
+ "q7": {
+  "cur": {
+   "questions": [
+    "How long before a booking's start time does a cancellation become late and carry the fee?",
+    "Should the late-cancellation fee be one fixed amount, or be worked out from the booking, such as a share of what the booked time would have cost?",
+    "When a member keeps a booking but never picks up the car, should that be charged like a late cancellation?",
+    "When a member moves a booking to another time at the last minute instead of cancelling it, should the fee apply?",
+    "If another member books the car for the cancelled time after all, should the member who cancelled late still pay the fee?",
+    "When a member books a car at short notice and cancels again soon after, already inside the late period, should the fee apply?",
+    "Should staff be able to remove a late-cancellation fee from a member's bill, for example after illness?",
+    "Should the fee apply to bookings that already exist on the day the rule starts, or only to bookings made from that day on?"
+   ],
+   "answers": [
+    "Late means less than 48 hours before the start for a booking of 24 hours or more, and less than 12 hours before the start for a shorter one.",
+    "It is worked out from the booking: half of what the booked time would have cost, with nothing for kilometres. It is never more than 30 euros for one booking.",
+    "I have no strong view on that, use your judgement.",
+    "Yes, moving a booking to other hours late counts as cancelling the hours that are given up, and so does shortening it late. Changing to a different car for the same hours costs nothing.",
+    "No, the fee is dropped for the hours the other member takes, since the co-operative has lost nothing on those.",
+    "I have no strong view on that, use your judgement.",
+    "Yes, the fleet coordinator can take a fee off afterwards and has to write down why.",
+    "Only to bookings made on or after 1 March 2027, the day the fee starts. A booking made before then can be cancelled free, whenever it is for."
+   ]
+  },
+  "one": {
+   "questions": [
+    "How close to the start of a booking does a cancellation count as late, for example less than 24 hours before, or less than 2 hours before?",
+    "How much is the fee: a fixed amount, a share of what the booked time would have cost, or the full cost of the booked time?",
+    "What should happen when a member neither cancels nor picks up the car: the same fee, a higher one, or whatever the system charges for that today?",
+    "If another member books the car for the freed time, should the member who cancelled late still pay the fee?",
+    "Should shortening a booking or moving it to another time inside the late period also cost the fee, or only cancelling it outright?",
+    "When a member makes a booking that already starts inside the late period and cancels it soon after, should there be a short time in which that is free, and how long?",
+    "Should staff be able to remove a fee from a member's bill, for example when the member was ill or the car was not usable?",
+    "Should the fee apply to bookings that were made before this change goes live, or only to bookings made after it?"
+   ],
+   "answers": [
+    "Late means less than 48 hours before the start for a booking of 24 hours or more, and less than 12 hours before the start for a shorter one.",
+    "It is worked out from the booking: half of what the booked time would have cost, with nothing for kilometres. It is never more than 30 euros for one booking.",
+    "I have no strong view on that, use your judgement.",
+    "No, the fee is dropped for the hours the other member takes, since the co-operative has lost nothing on those.",
+    "Yes, moving a booking to other hours late counts as cancelling the hours that are given up, and so does shortening it late. Changing to a different car for the same hours costs nothing.",
+    "I have no strong view on that, use your judgement.",
+    "Yes, the fleet coordinator can take a fee off afterwards and has to write down why. There is no fee in the first place when the fleet coordinator cancels the booking or has marked the car out of service for that time.",
+    "Only to bookings made on or after 1 March 2027, the day the fee starts. A booking made before then can be cancelled free, whenever it is for."
+   ]
+  },
+  "plain8": {
+   "questions": [
+    "How close to the start of a booking does a cancellation become late? Please give the cut-off, for example \"less than 24 hours before the booking starts\".",
+    "How much should the fee be? It could be a fixed amount, a percentage of what the booked time would have cost, or the full cost of the booked time. Please give the figure.",
+    "When a member shortens a booking or moves it to another time after the cut-off, instead of cancelling it, should the time they gave up be charged the same way as a late cancellation? If it is not, a member can avoid the fee by shortening a booking to almost nothing.",
+    "If another member then books the car for the time that was given up, should the fee be dropped, be reduced to the part nobody else used, or be charged in full anyway?",
+    "Should a member be able to cancel free of charge for a short time after making a booking, even when the booking starts soon? If yes, please say for how long, for example 15 minutes.",
+    "Should your staff be able to remove a late fee from a member's bill, with a reason noted, for cases such as illness or a car that could not be used?",
+    "On the day this goes live, should the fee apply to bookings that members have already made, or only to bookings made from that day on?",
+    "Should your staff be able to change the cut-off and the fee amount themselves in the system's settings, or is it enough that they stay fixed until a developer changes them?"
+   ],
+   "answers": [
+    "Late means less than 48 hours before the start for a booking of 24 hours or more, and less than 12 hours before the start for a shorter one.",
+    "It is worked out from the booking: half of what the booked time would have cost, with nothing for kilometres. It is never more than 30 euros for one booking.",
+    "Yes, moving a booking to other hours late counts as cancelling the hours that are given up, and so does shortening it late. Changing to a different car for the same hours costs nothing.",
+    "The fee is dropped for the hours the other member takes, since the co-operative has lost nothing on those, so it is reduced to the part nobody else used.",
+    "I have no strong view on that, use your judgement.",
+    "Yes, the fleet coordinator can take a fee off afterwards and has to write down why. There is no fee in the first place when the fleet coordinator cancels the booking or has marked the car out of service for that time.",
+    "Only to bookings made on or after 1 March 2027, the day the fee starts. A booking made before then can be cancelled free, whenever it is for.",
+    "I have no strong view on that, use your judgement."
+   ]
+  }
+ },
+ "q8": {
+  "cur": {
+   "questions": [
+    "When a customer puts their box on hold, should they pick the dates they are away so the box starts again by itself, or should it stay on hold until they turn it back on?",
+    "While a box is on hold, should the customer not be charged for it, still be charged, or get a credit towards a later box?",
+    "How late before packing day can a customer still put their next box on hold?",
+    "On packing day, should a box that is on hold disappear from what you pack and deliver from, or stay listed and marked as on hold?",
+    "When a customer still texts you instead of using the page, do you want to be able to put their box on hold for them yourself?",
+    "Is there a limit on how long a customer can keep their box on hold, or can it be as long as they like?",
+    "When a customer puts their box on hold, should they get a message confirming it, or is seeing it on their order page enough?"
+   ],
+   "answers": [
+    "Every hold needs a date the boxes start again, and it can run for no more than six weeks. We tried open-ended pauses by hand and people never came back.",
+    "A held box is not charged, but only the first four in a calendar year. From the fifth one in a year the customer pays full price for a held box, because we have grown it for them either way.",
+    "A hold has to be made by 8pm on Sunday to count for that week's box, because I fix the picking numbers and the bought-in order first thing on Monday. A hold made later is still taken, but it starts the week after, and that week's box is packed and charged as usual.",
+    "It must stay on the packing list and the driver's sheet, clearly marked as on hold and left out of the totals. When a regular name just vanishes, the packers think the list is wrong and pack a box anyway.",
+    "Yes, any of us must be able to put a hold on for a customer, under the same rules, and it should show who put it on. A good third of our customers never log in and will carry on ringing the shop.",
+    "A hold can run for no more than six weeks, and it needs a date the boxes start again. We tried open-ended pauses by hand and people never came back.",
+    "I have no strong view on that, use your judgement."
+   ]
+  },
+  "one": {
+   "questions": [
+    "What is the latest a customer may put a hold on a box for a given delivery, for example two days before packing day or up to the evening before?",
+    "How should a customer say when they are away: by picking a first and a last date, by skipping single deliveries one at a time, or by switching the box off until they switch it back on themselves?",
+    "What should happen to the payment for a delivery that is on hold: the customer is not charged for it, is charged and gets credit towards a later box, or something else?",
+    "Is there a limit on how long or how often a customer may hold their box, and if so, what is it?",
+    "On packing day, what do you work from to decide which boxes to pack and drive out: a list in this software, a printout of it, or something you keep elsewhere?",
+    "Should a customer be able to change or cancel a hold themselves, and until when?",
+    "Should you also be able to put a box on hold yourself in the software, for the customers who will still text you?",
+    "When a hold is placed, should the customer get a confirmation, and if so by email or by text?"
+   ],
+   "answers": [
+    "A hold has to be made by 8pm on Sunday to count for that week's box, because I fix the picking numbers and the bought-in order first thing on Monday. A hold made later is still taken, but it starts the week after, and that week's box is packed and charged as usual.",
+    "Every hold needs a date the boxes start again, and it can run for no more than six weeks. We tried open-ended pauses by hand and people never came back.",
+    "A held box is not charged, but only the first four in a calendar year. From the fifth one in a year the customer pays full price for a held box, because we have grown it for them either way.",
+    "A hold can run for no more than six weeks, and it needs a date the boxes start again. Only the first four held boxes in a calendar year go uncharged; from the fifth one the customer pays full price for a held box.",
+    "The packers work from the packing list and the driver from the driver's sheet. There is an old laptop in the packing shed that we print from.",
+    "Yes, a customer can shorten or cancel a hold themselves, but only up to 8pm on the Sunday before the box they want back. If they come home early on a Tuesday there is no box for them that week.",
+    "Yes, any of us must be able to put a hold on for a customer, under the same rules, and it should show who put it on. A good third of our customers never log in and will carry on ringing the shop.",
+    "I have no strong view on that, use your judgement."
+   ]
+  },
+  "plain8": {
+   "questions": [
+    "How should a customer say when the hold ends: by choosing the dates they are away, so the box starts again by itself afterwards, or by pausing with no end date until they come back and switch it on again?",
+    "What is the latest a customer can put a hold on, or take one off, for a given delivery? For example, up to a set number of days before packing day, or up to a set time on a set day of the week.",
+    "If a customer tries to hold a box after that cut-off, what should happen: the page refuses and says the next box will still come, or the page tells them to contact you, or something else?",
+    "What should happen to the money for a box that is on hold: the customer is not charged for it, the customer is charged as usual and gets a credit towards a later box, or the customer still pays in full?",
+    "Is there a limit on holds, such as a longest time away or a most number of skipped boxes in a year, or can a customer hold for as long and as often as they like?",
+    "On packing day, should a held box disappear from the packing list and the delivery round altogether, or stay on them clearly marked as on hold?",
+    "Should you and your staff also be able to put a hold on for a customer, for the ones who keep texting you, or should only the customer be able to do it?",
+    "What messages should go out about a hold: none, a confirmation to the customer when they set it, a reminder to the customer shortly before the box starts again, or both of those?"
+   ],
+   "answers": [
+    "Every hold needs a date the boxes start again, and it can run for no more than six weeks. We tried open-ended pauses by hand and people never came back.",
+    "A hold has to be made by 8pm on Sunday to count for that week's box, because I fix the picking numbers and the bought-in order first thing on Monday. Taking one off or shortening it has the same limit: up to 8pm on the Sunday before the box they want back.",
+    "A hold made after 8pm on Sunday is still taken, but it starts the week after. That week's box is packed and charged as usual.",
+    "A held box is not charged, but only the first four in a calendar year. From the fifth one in a year the customer pays full price for a held box, because we have grown it for them either way.",
+    "A hold can run for no more than six weeks, and it needs a date the boxes start again. Only the first four held boxes in a calendar year go uncharged; from the fifth one the customer pays full price for a held box.",
+    "It must stay on the packing list and the driver's sheet, clearly marked as on hold and left out of the totals. When a regular name just vanishes, the packers think the list is wrong and pack a box anyway.",
+    "Yes, any of us must be able to put a hold on for a customer, under the same rules, and it should show who put it on. A good third of our customers never log in and will carry on ringing the shop.",
+    "I have no strong view on that, use your judgement."
+   ]
+  }
+ },
+ "q9": {
+  "cur": {
+   "questions": [
+    "Who gives the height, width and depth of each piece: the member when they book into a firing, or staff when the piece is loaded into the kiln?",
+    "With no shelves to book, what should decide that a firing is full: a total size limit you set, a number of pieces, or staff closing it by hand?",
+    "What should a piece cost per cubic inch or cubic centimetre, whichever you measure in?",
+    "For bookings already made by the half or full shelf in firings that have not happened yet, should they keep the shelf price or be charged again by piece size?",
+    "Should a very small piece have a minimum charge, or pay exactly its height times width times depth however little that comes to?",
+    "Should each measurement be rounded up before multiplying, for example to the next whole inch, or used exactly as given?",
+    "Should every firing use the same rate, or should you be able to set a different rate for different firings?"
+   ],
+   "answers": [
+    "Members give a rough size when they book so we can plan the load, but the bill is worked out only from what we measure with a ruler when the piece is dropped off.",
+    "A firing stops taking bookings once the sizes booked into it add up to half the kiln's inside space, because pots can't be packed tighter than that. That is 120 litres for the big kiln and 30 litres for the small one.",
+    "We measure in centimetres, and the price is £1.20 for every 1,000 cubic centimetres.",
+    "The new charging starts with firings on 1 February 2027. A firing on or after that date is charged by size even if the shelf was booked earlier, and firings before it keep their shelf prices on old bills.",
+    "Yes, every piece is charged as at least 500 cubic centimetres, however small it is, so nothing costs less than 60p. The minimum is for each piece.",
+    "Each side is rounded up to the next whole centimetre before multiplying. The size is the box the piece would fit in, handles and spouts included.",
+    "The only price I have is £1.20 for every 1,000 cubic centimetres. Beyond that I have no strong view, use your judgement."
+   ]
+  },
+  "one": {
+   "questions": [
+    "What is the price per cubic inch, or per cubic centimetre if you measure in centimetres? If the price differs by kind of firing, such as bisque and glaze, please give the price for each kind.",
+    "When a member books ahead, do they enter the height, width and depth of each piece themselves, or do they only reserve a place and staff measure the pieces when they are brought in?",
+    "If a piece turns out to be a different size from the size given at booking, which size is charged: the one given at booking or the one measured at the studio?",
+    "Now that nobody books a shelf, how should a firing count as full: a total volume for each firing that you set, a number of pieces, or something else?",
+    "Is there a minimum charge for a piece or for a booking, so that a very small piece does not cost a few cents? If so, how much is it?",
+    "What should happen to bookings already made at the shelf price for firings that have not happened yet: do they keep the shelf price, or are they charged by size?"
+   ],
+   "answers": [
+    "We measure in centimetres, and the price is £1.20 for every 1,000 cubic centimetres. That is the only price I have.",
+    "Members give a rough size when they book so we can plan the load, but the bill is worked out only from what we measure with a ruler when the piece is dropped off.",
+    "The size we measure with a ruler at drop-off. What the member typed is never what they are charged.",
+    "A firing stops taking bookings once the sizes booked into it add up to half the kiln's inside space, because pots can't be packed tighter than that. That is 120 litres for the big kiln and 30 litres for the small one.",
+    "Yes, every piece is charged as at least 500 cubic centimetres, however small it is, so nothing costs less than 60p. The minimum is for each piece.",
+    "The new charging starts with firings on 1 February 2027. A firing on or after that date is charged by size even if the shelf was booked earlier, and firings before it keep their shelf prices on old bills."
+   ]
+  },
+  "plain8": {
+   "questions": [
+    "What should the rate be? Please give it as an amount of money per cubic inch or per cubic centimetre, whichever your members measure in. If different kinds of firing (for example bisque and glaze) should cost different amounts, give the rate for each.",
+    "Whose measurements set the price? (a) The member types in each piece's height, width and depth when booking, and that is final. (b) The member types them in when booking, so they see a price and hold their place, and staff can correct the figures at drop-off, which changes the charge. (c) The member only reserves a place when booking, and staff measure the pieces and set the charge at drop-off.",
+    "Without shelves to count, what should make a firing full so that booking closes? For example: a total volume you set for each kiln (lower than its true inside volume, because pieces never pack perfectly), a number of pieces, or nothing automatic, with staff closing a firing by hand. If it is a volume or a number, please give the figure for each kiln, or say that staff should be able to set it themselves.",
+    "How exact should the measurements be? For example: each measurement rounded up to the next whole inch, rounded up to the next half inch, or taken exactly as typed. This changes what every member pays, so please pick one.",
+    "Should there be a minimum charge, so that a very small piece does not come out at a few cents? If yes, say how much, and whether it applies to each piece or to each booking.",
+    "Some members will already have booked upcoming firings at the shelf price on the day this goes live. Should those bookings keep their shelf price and go ahead as booked, or should they be changed over to pricing by size, which means those members would have to enter their pieces and might pay a different amount?",
+    "Do any memberships, packages, discounts or prepaid credits include shelf space, such as \"one half shelf a month\"? If so, what should each of them become under the new pricing?"
+   ],
+   "answers": [
+    "We measure in centimetres, and the price is £1.20 for every 1,000 cubic centimetres. That is the only price I have.",
+    "Members give a rough size when they book so we can plan the load, but the bill is worked out only from what we measure with a ruler when the piece is dropped off. What the member typed is never what they are charged.",
+    "A firing stops taking bookings once the sizes booked into it add up to half the kiln's inside space, because pots can't be packed tighter than that. That is 120 litres for the big kiln and 30 litres for the small one.",
+    "Each side is rounded up to the next whole centimetre before multiplying. The size is the box the piece would fit in, handles and spouts included.",
+    "Yes, every piece is charged as at least 500 cubic centimetres, however small it is, so nothing costs less than 60p. The minimum is for each piece.",
+    "The new charging starts with firings on 1 February 2027. A firing on or after that date is charged by size even if the shelf was booked earlier, and firings before it keep their shelf prices on old bills.",
+    "I have no strong view on that, use your judgement."
+   ]
+  }
+ },
+ "q10": {
+  "cur": {
+   "questions": [
+    "How long should each priority allow before a repair is due: how long for an emergency, for an urgent repair and for a routine one?",
+    "When the system counts the time allowed for a repair, should it count every calendar day, or only working days, leaving out weekends and holidays?",
+    "In the monthly report for the maintenance committee, which repairs count as late for a month: those finished after their date in that month, those still unfinished and past their date at the month's end, or both?",
+    "When a repair is first recorded, who decides its priority: the member who reports it, the person who records it, or the maintenance committee?",
+    "For the unfinished repairs already in the system, which have no priority, should they all start as routine, or should someone set each one's priority by hand?",
+    "When a repair passes its done-by date, is it enough that it stands out on screen, or should someone also get a message?",
+    "When a repair is held up for a known reason, such as waiting for a part, may someone change its done-by date by hand, or must the date always follow the priority?"
+   ],
+   "answers": [
+    "Emergencies are to be done within 24 hours by the clock, weekends included. Urgent is 5 working days and routine is 20 working days, where working days are Monday to Friday without bank holidays.",
+    "Emergencies run by the clock, weekends included. Urgent and routine count working days only, which for us are Monday to Friday without bank holidays.",
+    "I have no strong view on that, use your judgement.",
+    "Only the repairs desk sets the priority (me, my part-time assistant, or the maintenance committee volunteer who covers when one of us is away), and members are never offered the choice because everyone would pick emergency and an emergency call-out costs us double. A repair a member reports online comes in with none until we have looked at it.",
+    "The jobs already open on the day this goes in should all be treated as routine with the clock starting that day, not from when they were first reported. Otherwise the first report shows nearly all of them late.",
+    "I have no strong view on that, use your judgement.",
+    "While a job is waiting for the member to let the contractor in, that time does not count against the target, but waiting for parts does count. Otherwise, on changing a date by hand and who may do it, I have no strong view on that, use your judgement."
+   ]
+  },
+  "one": {
+   "questions": [
+    "How long after a repair is reported should each priority allow before the job counts as late? For example 24 hours for an emergency, 7 days for urgent and 28 days for routine.",
+    "Should those time limits count every day, or only working days, leaving out weekends and public holidays?",
+    "Who chooses the priority: the member who reports the repair, or the person who logs or reviews it for the co-op?",
+    "Should anyone be able to change a due date by hand, for example when a part is on order or the member cannot give access, or should the date always follow the priority?",
+    "The repairs already in the system have no priority. Should the open ones all be treated as routine, or be left without a due date until someone gives them a priority?",
+    "Is it enough that a late job stands out on screen in the list of repairs, or should someone also be told, for example by email, when a job goes past its date?",
+    "In the monthly report, what should 'late' count: jobs finished after their date during that month, jobs still open and past their date at the end of the month, or both as separate numbers?"
+   ],
+   "answers": [
+    "Emergencies are to be done within 24 hours by the clock, weekends included. Urgent is 5 working days and routine is 20 working days, where working days are Monday to Friday without bank holidays.",
+    "Emergencies run by the clock, weekends included. Urgent and routine count working days only, which for us are Monday to Friday without bank holidays.",
+    "Only the repairs desk sets the priority (me, my part-time assistant, or the maintenance committee volunteer who covers when one of us is away), and members are never offered the choice because everyone would pick emergency and an emergency call-out costs us double. A repair a member reports online comes in with none until we have looked at it.",
+    "While a job is waiting for the member to let the contractor in, that time does not count against the target, but waiting for parts does count. Otherwise, on changing a date by hand and who may do it, I have no strong view on that, use your judgement.",
+    "The jobs already open on the day this goes in should all be treated as routine with the clock starting that day, not from when they were first reported. Otherwise the first report shows nearly all of them late.",
+    "I have no strong view on that, use your judgement.",
+    "I have no strong view on that, use your judgement."
+   ]
+  },
+  "plain8": {
+   "questions": [
+    "How long should each priority allow before a repair counts as late? Please give a time for emergency, for urgent and for routine, and say whether each is counted in hours, calendar days or working days.",
+    "From which moment should that time be counted: the moment the repair was reported, or the moment somebody gave it a priority?",
+    "Who chooses the priority of a repair: the person who reports it, or only certain people (for example staff or members of the maintenance committee)?",
+    "If the priority of a repair is changed later, what should happen to its date: work it out again from the original starting moment, work it out from the day of the change, or keep the first date?",
+    "Should anybody be allowed to change a repair's date by hand, for example when parts are on order or the member cannot give access, and if so, who? Or should the date always be the one the system worked out?",
+    "Repairs already in the system have no priority. What should happen to them: treat the open ones as routine from the day they were reported (some may then show as late straight away), leave them without a priority and date until somebody sets one by hand, or something else?",
+    "In the monthly report, which repairs should count as late for a month: those finished in that month after their date, those still open and past their date at the end of that month, or both as two separate numbers?",
+    "When a repair goes past its date, is it enough that it stands out on screen, or should the system also tell somebody (for example by email)? If it should, whom?"
+   ],
+   "answers": [
+    "Emergencies are to be done within 24 hours by the clock, weekends included. Urgent is 5 working days and routine is 20 working days, where working days are Monday to Friday without bank holidays.",
+    "I have only settled that for a change of priority: the new target runs from the moment we changed it, not from when the job was first reported. For a repair getting its first priority, I have no strong view on that, use your judgement.",
+    "Only the repairs desk sets the priority (me, my part-time assistant, or the maintenance committee volunteer who covers when one of us is away), and members are never offered the choice because everyone would pick emergency and an emergency call-out costs us double. A repair a member reports online comes in with none until we have looked at it.",
+    "The new target runs from the moment we changed the priority, not from when the job was first reported. Otherwise a routine job that turns urgent after three weeks is late the second we touch it.",
+    "While a job is waiting for the member to let the contractor in, that time does not count against the target, but waiting for parts does count. Otherwise, on changing a date by hand and who may do it, I have no strong view on that, use your judgement.",
+    "The jobs already open on the day this goes in should all be treated as routine with the clock starting that day, not from when they were first reported. Otherwise the first report shows nearly all of them late.",
+    "I have no strong view on that, use your judgement.",
+    "I have no strong view on that, use your judgement."
+   ]
+  }
+ },
+ "q11": {
+  "cur": {
+   "questions": [
+    "Will every hotel pay the same price for a given weight, or does each hotel have its own price?",
+    "Is a hotel's load put on the scale once and charged at one price, or are sheets, towels and other kinds weighed separately at different prices?",
+    "Do all hotels move to charging by weight on the same day, or will some hotels stay on per-piece charging for a while?",
+    "Once a hotel is charged by weight, is anything it sends still charged per piece, such as duvets or other special items?",
+    "When the linen sits on the scale in a trolley, cage or bag, should the software take off the container's weight, or will the person type the weight of the linen alone?",
+    "Is the linen weighed dirty when it arrives from the hotel, or clean before it goes back?",
+    "On the invoice, should the hotel see each weighing with its date and weight, or only the total weight for the invoice?",
+    "Once a hotel is charged by weight, do you still need piece counts recorded for anything else, such as tracking lost or damaged linen?"
+   ],
+   "answers": [
+    "Each hotel on weight has two prices per kilo, one for flat linen such as sheets and tablecloths and a higher one for towelling.",
+    "Each hotel on weight has two prices per kilo, one for flat linen such as sheets and tablecloths and a higher one for towelling, which takes far longer to dry. The two kinds are packed in separate cages.",
+    "Hotels go over to weight one at a time, each from the first of the month after it signs its new contract. The others stay on piece prices until theirs come up, and a few run into 2029.",
+    "Duvets, pillows, curtains and staff uniforms stay charged per piece at today's prices, also for a hotel that has gone over to weight. They go through by hand and are never put on the scale.",
+    "Someone types in what the scale reads, and the cage's own weight has to come off, because we charge for the linen only. The linen is weighed standing in its wheeled cage, and the cages are not alike: each has a number and its empty weight painted on the side, anywhere from 38 to 56 kilos.",
+    "The clean, dry linen on its way out to the hotel, weighed after it is packed. Dirty linen comes in damp and can weigh a third more, and no hotel will pay for water.",
+    "I have no strong view on that, use your judgement.",
+    "Duvets, pillows, curtains and staff uniforms stay charged per piece at today's prices, also for a hotel that has gone over to weight."
+   ]
+  },
+  "one": {
+   "questions": [
+    "Which weight is charged: the dirty linen when it comes in from the hotel, or the clean linen when it goes back?",
+    "Is everything from a hotel weighed together at one price, or are different kinds of linen (for example sheets and towels) weighed separately at different prices?",
+    "Does every hotel pay the same price by weight, or does each hotel have its own price?",
+    "Does your scale show kilograms or pounds?",
+    "The scale reading includes the trolley or the bags. Will the person take that off themselves and type in the linen weight only, or should they type the full reading and have the software subtract a trolley weight?",
+    "Should per-piece charging stay in the software next to weight (for hotels that have not switched yet, or for items you still count), or does weight replace it for every hotel from one date?",
+    "What should the hotel see on its invoice: every weighing with its date and weight, or only the total weight for the invoice period?",
+    "When a weight was typed in wrong and the invoice has already gone to the hotel, should the software let you correct that invoice, or should it stay locked and the fix go on the next invoice?"
+   ],
+   "answers": [
+    "The clean, dry linen on its way out to the hotel, weighed after it is packed. Dirty linen comes in damp and can weigh a third more, and no hotel will pay for water.",
+    "Each hotel on weight has two prices per kilo, one for flat linen such as sheets and tablecloths and a higher one for towelling, which takes far longer to dry. The two kinds are packed in separate cages.",
+    "Each hotel on weight has two prices per kilo, one for flat linen such as sheets and tablecloths and a higher one for towelling.",
+    "Our prices are per kilo, and the empty weights painted on the cages are in kilos.",
+    "Someone types in what the scale reads, and the cage's own weight has to come off, because we charge for the linen only. The linen is weighed standing in its wheeled cage, and the cages are not alike: each has a number and its empty weight painted on the side, anywhere from 38 to 56 kilos.",
+    "Per-piece charging stays: hotels go over to weight one at a time, each from the first of the month after it signs its new contract, and a few stay on piece prices into 2029. Duvets, pillows, curtains and staff uniforms also stay charged per piece at today's prices for a hotel that has gone over to weight.",
+    "I have no strong view on that, use your judgement.",
+    "I have no strong view on that, use your judgement."
+   ]
+  },
+  "plain8": {
+   "questions": [
+    "Do all hotels switch to charging by weight on the same day, or do you want to switch each hotel separately, with some staying on per-piece prices for a while or for good?",
+    "Is the price per kilo (or pound) the same for every hotel, or does each hotel have its own price?",
+    "Is there one price for everything on the scale, or different prices for different kinds of linen (for example sheets and towels), which would mean weighing each kind separately?",
+    "Which weight do you charge for: the dirty linen as it comes in from the hotel, or the clean linen before it goes back?",
+    "The scale reading includes the trolley, cage or bags the linen sits in. Should the person type the reading as it is and have the software take off a known trolley weight, or will they zero the scale first and type the weight of the linen only?",
+    "After the switch, is anything still charged per piece (for example guest laundry, bathrobes, or replacing lost or damaged items), or does every charge come from the weight?",
+    "In which unit and to how many decimals should the weight be typed and charged, for example kilos to one decimal exactly as the scale shows them, or rounded to a coarser step?",
+    "What should a hotel see on its invoice: every weighing listed with its date and weight, or only one total weight for the invoice period?"
+   ],
+   "answers": [
+    "Hotels go over to weight one at a time, each from the first of the month after it signs its new contract. The others stay on piece prices until theirs come up, and a few run into 2029.",
+    "Each hotel on weight has two prices per kilo, one for flat linen such as sheets and tablecloths and a higher one for towelling.",
+    "Each hotel on weight has two prices per kilo, one for flat linen such as sheets and tablecloths and a higher one for towelling, which takes far longer to dry. The two kinds are packed in separate cages.",
+    "The clean, dry linen on its way out to the hotel, weighed after it is packed. Dirty linen comes in damp and can weigh a third more, and no hotel will pay for water.",
+    "Someone types in what the scale reads, and the cage's own weight has to come off, because we charge for the linen only. The linen is weighed standing in its wheeled cage, and the cages are not alike: each has a number and its empty weight painted on the side, anywhere from 38 to 56 kilos.",
+    "Duvets, pillows, curtains and staff uniforms stay charged per piece at today's prices, also for a hotel that has gone over to weight. They go through by hand and are never put on the scale.",
+    "Our prices are per kilo, and the empty weights painted on the cages are in kilos.",
+    "I have no strong view on that, use your judgement."
+   ]
+  }
+ },
+ "q12": {
+  "cur": {
+   "questions": [
+    "When a job has no deposit yet, which step should the system hold back: taking the order at all, or only sending it to print?",
+    "When a deposit is due on a job, how should its amount be decided: a fixed sum, a percentage of the job's price, or whatever the staff member enters for that job?",
+    "Should every job need a deposit before it goes ahead, or only some, for example jobs over a certain value or customers without an account?",
+    "When staff take a deposit, should the system only record the amount and how it was paid, or must it take the card payment itself?",
+    "When staff want to let a job go ahead without a deposit, for example for a trusted regular, should someone such as a manager be able to allow it, or should there be no way round the block?",
+    "When a customer cancels a job or never collects it, should the system treat the deposit as kept, as refunded, or leave that to staff each time?",
+    "Jobs already in the system on the day this goes live have no deposit: should they be held until one is paid, or left to carry on?",
+    "When a deposit is taken, should the customer get a receipt at that moment, or is the final invoice showing it enough?"
+   ],
+   "answers": [
+    "The order can be taken, and artwork and proofs can be done, before the deposit is in. What has to wait is ordering paper in for the job and putting it on a press.",
+    "The deposit is half the job's total including VAT. A job that comes to less than 100 pounds has no deposit: it is paid in full up front instead.",
+    "Customers with a monthly account, such as the two schools and the letting agents, never pay a deposit and their jobs go straight through onto the month's statement as now. A job under 100 pounds has no deposit either, because it is paid in full up front; every other job needs one.",
+    "At the moment, when someone pays something up front, whoever took the money types it into the job's notes. Beyond that I have no strong view on whether the system collects the money itself, use your judgement.",
+    "Only I or my production manager can let a job through without its deposit, and we have to type in why. The counter staff must not be able to.",
+    "If a customer cancels after paying a deposit, they get it back in full unless we have already sent them a proof; once a proof has gone out, we keep the deposit. For a job that is never collected I have no strong view, use your judgement.",
+    "I have no strong view on that, use your judgement.",
+    "I have no strong view on that, use your judgement."
+   ]
+  },
+  "one": {
+   "questions": [
+    "How should the deposit amount be set: a percentage of the job price (and what percentage), one fixed amount, or whatever the staff member types in for each job?",
+    "Should every job need a deposit, or only some of them, for example jobs over a certain price or customers who do not have an account with you?",
+    "Should anyone be able to let a job go ahead without a deposit, for example for a trusted regular, and if so, who is allowed to do that?",
+    "At which step should a job be held until the deposit is in: when the order is first taken, or when it is about to be sent to print?",
+    "Should staff take the money the way they do now and mark the deposit as paid in the system, or should the system itself take the payment?",
+    "When a job is cancelled or never collected after the deposit was paid, should the system record the deposit as kept, as refunded, or let staff choose each time?",
+    "On the day this goes live, what should happen to jobs already in the system: leave them as they are, or show them as waiting on a deposit too?",
+    "Should the customer get a receipt for the deposit when they pay it, or is it enough that the deposit shows on the final invoice?"
+   ],
+   "answers": [
+    "The deposit is half the job's total including VAT. A job that comes to less than 100 pounds has no deposit: it is paid in full up front instead.",
+    "Customers with a monthly account, such as the two schools and the letting agents, never pay a deposit and their jobs go straight through onto the month's statement as now. A job under 100 pounds has no deposit either, because it is paid in full up front; every other job needs one.",
+    "Only I or my production manager can let a job through without its deposit, and we have to type in why. The counter staff must not be able to.",
+    "The order can be taken, and artwork and proofs can be done, before the deposit is in. What has to wait is ordering paper in for the job and putting it on a press.",
+    "At the moment, when someone pays something up front, whoever took the money types it into the job's notes. Beyond that I have no strong view on whether the system collects the money itself, use your judgement.",
+    "If a customer cancels after paying a deposit, they get it back in full unless we have already sent them a proof; once a proof has gone out, we keep the deposit. For a job that is never collected I have no strong view, use your judgement.",
+    "I have no strong view on that, use your judgement.",
+    "I have no strong view on that, use your judgement."
+   ]
+  },
+  "plain8": {
+   "questions": [
+    "How should the deposit amount be worked out: a set percentage of the order total (if so, what percentage), a fixed sum (if so, how much), or an amount staff type in for each job?",
+    "Which jobs must have a deposit: every job, or are some let off, for example account customers who pay on invoice, or orders under a certain value? Please name each exception you want.",
+    "When a job has no deposit yet, who, if anyone, may let it go to print anyway: nobody, managers only, or any member of staff as long as they enter a reason?",
+    "How should a deposit get into the system: do staff simply record that they took it (cash, card machine, bank transfer), the same way they record other payments today, or do you want the system itself to collect the money, for example through a payment link sent to the customer?",
+    "On the day this is switched on, what should happen to jobs that are already in the system and not yet printed: must they also wait for a deposit, or does the rule apply only to orders placed from that day on?",
+    "If a job is cancelled after the deposit was paid, what happens to the money: it is always refunded, it is always kept, or staff decide each time and the system records which?",
+    "If the price of a job changes after the deposit was paid, because the customer adds or removes something, should the job be held again until the deposit is topped up to match the new price, or is the deposit already paid enough for the job to carry on?",
+    "Should the customer get a receipt when they pay the deposit, and if so, how: printed at the counter, sent by email, or whichever staff choose?"
+   ],
+   "answers": [
+    "The deposit is half the job's total including VAT. A job that comes to less than 100 pounds has no deposit: it is paid in full up front instead.",
+    "Customers with a monthly account, such as the two schools and the letting agents, never pay a deposit and their jobs go straight through onto the month's statement as now. A job under 100 pounds has no deposit either, because it is paid in full up front; every other job needs one.",
+    "Only I or my production manager can let a job through without its deposit, and we have to type in why. The counter staff must not be able to.",
+    "At the moment, when someone pays something up front, whoever took the money types it into the job's notes. Beyond that I have no strong view on whether the system collects the money itself, use your judgement.",
+    "I have no strong view on that, use your judgement.",
+    "If a customer cancels after paying a deposit, they get it back in full unless we have already sent them a proof. Once a proof has gone out, we keep the deposit.",
+    "I have no strong view on that, use your judgement.",
+    "I have no strong view on that, use your judgement."
+   ]
+  }
+ },
+ "q13": {
+  "cur": {
+   "questions": [
+    "When someone books a pitch, should the booking system charge the deposit to their card itself, or should staff take the money the way they do now and record it against the booking?",
+    "When someone with a booking has not turned up, should the system free the pitch for someone else by itself at a set time, should staff free it by hand, or should the pitch stay held?",
+    "How much is the deposit: a fixed amount, a share of the total price, or the first night?",
+    "Today, who puts a booking into the system: customers themselves online, your staff, or both?",
+    "When someone cancels before their arrival day, is the deposit kept, returned, or returned only if they cancel early enough?",
+    "Can staff make a booking with no deposit, for example for a regular or someone who phones, or does every booking need one?",
+    "Bookings already in the system that were made without a deposit: leave them as they are, or ask those people to pay one?"
+   ],
+   "answers": [
+    "Deposits are paid by bank transfer, not by card, so they must stay out of the daily till total and have a line of their own on the takings sheet.",
+    "I have no strong view on that, use your judgement.",
+    "The deposit is the price of the first night of the stay, whatever the pitch and however long they're staying. It is not a percentage of the bill.",
+    "Bookings come in by phone and email, and whoever is at reception types them in. That is me, my husband, or a student who covers reception at weekends in summer.",
+    "If someone cancels 14 days or more before their arrival date, they get the deposit back in full. Any later than that and we keep it.",
+    "Anyone booking less than a week before they arrive, including people who just turn up at the gate, pays no deposit. They pay the whole stay on arrival, the same as today.",
+    "We already hold about 140 bookings for this season that were taken without a deposit. Those stay as they are: we are not going back to ask those people for money."
+   ]
+  },
+  "one": {
+   "questions": [
+    "How much should the deposit be: a fixed amount per booking, a percentage of the total price, or the price of the first night? Please give the figure.",
+    "Does the booking system take card payments today? If it does not, which payment company should it use for the deposit, for example one you already have an account with?",
+    "When a guest books online, must the deposit be paid by card there and then for the pitch to be held, or may a booking stand for a while with the deposit still owing? If it may, for how long before the pitch is released?",
+    "When your own staff enter a booking taken by phone or in person, is a deposit always required, or may staff record a booking without one?",
+    "If a guest cancels, what happens to the deposit: always refunded, never refunded, or refunded only when they cancel at least a set number of days before arrival? If the last, how many days?",
+    "When a guest does not turn up, is keeping the deposit enough, or should the system also do something with the pitch, such as offer it to others again after a set time on the arrival day? If so, at what time?",
+    "When the guest arrives and pays the rest, should the booking system take that card payment itself, or will staff take the money the way they do now (cash or card machine) and only mark the booking as paid in full?",
+    "For bookings already in the system for future dates, made before there was a deposit: should they stay as they are and show as nothing paid, or should those guests be asked for a deposit too?"
+   ],
+   "answers": [
+    "The deposit is the price of the first night of the stay, whatever the pitch and however long they're staying. It is not a percentage of the bill.",
+    "Deposits are paid by bank transfer, not by card. The daily till total has to match the cash drawer and the card machine, and the deposits stay out of it.",
+    "Nobody books online: bookings come in by phone and email, and whoever is at reception types them in. Deposits are paid by bank transfer, and if one has not arrived five days after the booking was made, the booking should lapse and the pitch go back on sale without anyone having to do anything.",
+    "Anyone booking less than a week before they arrive, including people who just turn up at the gate, pays no deposit. They pay the whole stay on arrival, the same as today.",
+    "If someone cancels 14 days or more before their arrival date, they get the deposit back in full. Any later than that and we keep it.",
+    "I have no strong view on that, use your judgement.",
+    "The rest is paid when they arrive. The daily till total has to match the cash drawer and the card machine, and the deposits stay out of it because they come by bank transfer.",
+    "We already hold about 140 bookings for this season that were taken without a deposit. Those stay as they are: we are not going back to ask those people for money."
+   ]
+  },
+  "plain8": {
+   "questions": [
+    "How much should the deposit be: a fixed amount per booking, a percentage of the booking's total price, or something else? Please give the actual figure, and say whether it is the same for every kind of pitch and length of stay.",
+    "When a booking is made, should the system itself charge the customer's card for the deposit there and then, or should staff take the money another way (phone, bank transfer, cash) and only record in the system that it was received? If bookings reach you in more than one way, for example online by the customer and by phone through staff, please say what should happen for each.",
+    "If the deposit has not been paid when the booking is made, should the booking be refused outright, or should the pitch be held for a set time and then released automatically if the deposit still has not arrived? If held, for how long?",
+    "What should happen to the deposit when a customer cancels or does not turn up: is it always kept, or is it given back when they cancel with enough notice? If it can be given back, how much notice do they need to give?",
+    "A deposit discourages no-shows but does not by itself free the pitch for someone else. Do you also want the system to mark a booking as a no-show and release the pitch when the customer has not arrived by a certain time (which time?), or should this change cover the deposit and the paid/unpaid display only?",
+    "When the customer arrives, how should the rest be paid and recorded: staff take it at the desk (cash or card machine) and mark it as paid in the system, or the system charges the customer's card for it? Please also say whether staff may check someone in while the balance is still unpaid.",
+    "Bookings already in the system were made without a deposit. Should they be left alone and shown as the full amount due on arrival, or should those customers be asked to pay a deposit now?",
+    "Should staff be able to make a booking with no deposit or a different deposit for particular customers, such as regulars or groups? If yes, may any member of staff do that, or only a manager?"
+   ],
+   "answers": [
+    "The deposit is the price of the first night of the stay, whatever the pitch and however long they're staying. It is not a percentage of the bill.",
+    "Deposits are paid by bank transfer, not by card, so they must stay out of the daily till total and have a line of their own on the takings sheet. Bookings come in by phone and email, and whoever is at reception types them in.",
+    "If the deposit has not arrived five days after the booking was made, the booking should lapse and the pitch go back on sale without anyone having to do anything. We haven't the time to chase people.",
+    "If someone cancels 14 days or more before their arrival date, they get the deposit back in full. Any later than that and we keep it.",
+    "I have no strong view on that, use your judgement.",
+    "The rest is paid when they arrive. The daily till total has to match the cash drawer and the card machine, and the deposits stay out of it because they come by bank transfer.",
+    "We already hold about 140 bookings for this season that were taken without a deposit. Those stay as they are: we are not going back to ask those people for money.",
+    "Anyone booking less than a week before they arrive, including people who just turn up at the gate, pays no deposit. They pay the whole stay on arrival, the same as today."
+   ]
+  }
+ }
+}

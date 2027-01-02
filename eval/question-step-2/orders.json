@@ -1,0 +1,67 @@
+{
+ "q1": {
+  "A": "plain8",
+  "B": "cur",
+  "C": "one"
+ },
+ "q2": {
+  "A": "cur",
+  "B": "plain8",
+  "C": "one"
+ },
+ "q3": {
+  "A": "one",
+  "B": "plain8",
+  "C": "cur"
+ },
+ "q4": {
+  "A": "cur",
+  "B": "plain8",
+  "C": "one"
+ },
+ "q5": {
+  "A": "one",
+  "B": "cur",
+  "C": "plain8"
+ },
+ "q6": {
+  "A": "cur",
+  "B": "plain8",
+  "C": "one"
+ },
+ "q7": {
+  "A": "cur",
+  "B": "one",
+  "C": "plain8"
+ },
+ "q8": {
+  "A": "one",
+  "B": "plain8",
+  "C": "cur"
+ },
+ "q9": {
+  "A": "one",
+  "B": "plain8",
+  "C": "cur"
+ },
+ "q10": {
+  "A": "plain8",
+  "B": "one",
+  "C": "cur"
+ },
+ "q11": {
+  "A": "one",
+  "B": "cur",
+  "C": "plain8"
+ },
+ "q12": {
+  "A": "plain8",
+  "B": "one",
+  "C": "cur"
+ },
+ "q13": {
+  "A": "one",
+  "B": "cur",
+  "C": "plain8"
+ }
+}

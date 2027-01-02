@@ -151,6 +151,7 @@ Add a reviewer as a small Markdown file (an id, a name, tags and its instruction
 | `eval/board-vs-plain/` | A test of the board's prompt against a plain one: protocol, ideas, checks, prompts and results |
 | `eval/board-vs-plain-2/` | The same question on changes to existing software, with harder checks |
 | `eval/question-step/` | A count of what the board's questions bring out of a person, against the step they replaced and against a plain writer |
+| `eval/question-step-2/` | The same count for a question step with one plain writer in it. It showed no gain, so that step was not built in |
 | `design/` | How to add a built-in reviewer, and design notes (each says at the top what is built) |
 
 ## Contributing and security

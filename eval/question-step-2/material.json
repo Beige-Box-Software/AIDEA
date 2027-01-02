@@ -1,0 +1,340 @@
+{
+ "q1": {
+  "name": "Pool closure handling",
+  "idea": "Several times a year we have to close at short notice, usually a fouling in the water or the boiler going again, and at the moment we go through the bookings by hand and ring everybody. I would like to be able to put a closure into the system and have it deal with whatever was booked, let the people know, and sort out what they have paid. Last time it took two of us most of a morning and we still missed a party booking.",
+  "facts": [
+   "There are nine of us on the payroll including me, and about a dozen casual lifeguards and instructors who come in during the busy months.",
+   "When a closure cancels a swim or a lane that someone paid for, we do not give the money back. They get the amount as credit on their account, to use on anything we sell.",
+   "The system runs on the PC at the front desk and on the laptop in my office. I sometimes look at it from home in the evening.",
+   "We have two pools, the main pool and the small teaching pool, and a closure is nearly always for just one of them. Whatever is booked in the other pool carries on as normal.",
+   "A lesson in a term's course that is lost to a closure is not refunded or credited. That class gets one more lesson added at the end of its term, on its usual day and time.",
+   "We have about 1,400 members and sell around 300 casual swims a week on top of that.",
+   "The desk staff use the system all day to check people in, take bookings and take payments. I use it mostly for the week's figures.",
+   "When we close we hardly ever know when we will reopen. Only what starts in the next two hours should be cancelled straight away, and anything later stays booked until we either reopen or push the closure on.",
+   "If a session was more than half over when we closed, it counts as having happened and nobody gets anything back for it.",
+   "At the moment a closure is written on the whiteboard by the door, and put on our Facebook page by whoever remembers.",
+   "A private hire, such as a birthday party or the swimming club's evening, must never be cancelled by the system. It should be flagged for me to ring the organiser, because we nearly always move it to another date.",
+   "The system was written for us about four years ago by a volunteer who has since moved away."
+  ],
+  "deciding": [
+   2,
+   4,
+   5,
+   8,
+   9,
+   11
+  ]
+ },
+ "q2": {
+  "name": "Container deposit scheme",
+  "idea": "We lose dozens of containers a year because pubs sit on them for months or they just vanish, and each one costs me about £80 to replace. I want to start charging pubs a deposit on our containers when they go out, and give it back when they come home. I would also like to see at a glance which pub is holding what.",
+  "facts": [
+   "There are five of us: me, a second brewer, Dave who runs the yard and washes the casks, Sam who does the office three days a week, and one driver.",
+   "The deposit is for our steel casks only. Our kegs are one-way plastic ones that the pub throws away, so they carry no deposit.",
+   "We supply about 60 pubs within 40 miles or so, and the one van goes out Tuesday to Friday.",
+   "Our accountant says no VAT goes on the deposit, because it is money we hand back. It has to sit on the invoice apart from the beer, added after the VAT is worked out.",
+   "A cask only counts as returned once it has been checked in at the brewery yard as one of ours. The driver picking it up is not enough, because he often brings back other breweries' casks by mistake.",
+   "Pubs order by phone, text or email and Sam types the orders in. The pubs never log in to anything themselves.",
+   "The system runs in a web browser on the two office PCs, and the driver looks up the day's drops on his phone.",
+   "On the day this starts, every pub is to be charged the deposit on the casks it is already holding, so that every cask out there has a deposit behind it from the first day.",
+   "We brew twice a week on a ten-barrel kit: four regular beers and a special that changes every month.",
+   "A cask that is still out 12 weeks after it was delivered is treated as lost and we keep the deposit. If it turns up after that, the pub gets nothing back.",
+   "Deposit money is not sales. It must stay out of the sales figures for each pub and each beer, and show on its own as money we owe back.",
+   "At the moment I ring round the pubs whenever we are running short of empties, which can take most of a morning."
+  ],
+  "deciding": [
+   2,
+   4,
+   5,
+   8,
+   10,
+   11
+  ]
+ },
+ "q3": {
+  "name": "Make-up lesson booking",
+  "idea": "A lot of our students travel for work and miss the odd lesson, and at the moment those lessons are simply lost, which is the complaint I hear most when people decide not to sign up again. I want a student who misses a lesson to be able to catch it up by joining another class for one evening, and I want that booked in the system instead of on sticky notes. The teacher of the other class should see the visitor on their register that night, and we should be able to see at a glance what each student has missed and caught up.",
+  "facts": [
+   "We have about 180 students in a term and nine teachers, most of them part-time.",
+   "We sell ten places in a class but the rooms seat twelve, so a visitor does not need a free place among the ten. What we will not have is more than two visitors in the same lesson.",
+   "Today when someone asks to catch up a lesson, the office phones the other teacher and writes the name on a sticky note, and nothing is recorded.",
+   "A missed lesson can only be caught up if the student told the office they would be away before that lesson started. Someone who just does not turn up gets nothing.",
+   "A make-up must be taken within three weeks after the missed lesson, or up to two weeks before it when the student knows in advance they will be away. Once the three weeks have passed it is lost.",
+   "Two office staff and I use the system through the day on the two Windows desktops at the front desk; teachers only open it on a classroom tablet to take the register.",
+   "Each student gets two make-up lessons a term free. Any beyond that cost 15 euros each, added to what they owe us.",
+   "We teach English, Spanish, German and Italian, in the evenings from Monday to Thursday and on Saturday mornings.",
+   "If a student books a make-up and does not come, it is used up and they cannot book another for that missed lesson. They can cancel without losing it up to 6 pm the day before.",
+   "Students do not log in to anything. They ring, email or ask at the front desk and the office does it for them.",
+   "A make-up has to be in a class of the same language, at the student's own level or the level just below it, never a higher one.",
+   "A term is ten weeks, each class meets once a week for ninety minutes, and we run four terms a year."
+  ],
+  "deciding": [
+   2,
+   4,
+   5,
+   7,
+   9,
+   11
+  ]
+ },
+ "q4": {
+  "name": "Box office ticket swaps",
+  "idea": "People ring up all the time to say they can't make the night they booked and ask to come on a different one. At the moment we refund them and sell them new tickets from scratch, which takes ages on the phone and makes a mess of the takings figures. I want to be able to pull up a booking and move it to another performance in one go, with the old seats going straight back on sale and the customer getting fresh tickets.",
+  "facts": [
+   "The theatre is a converted chapel with 180 numbered seats.",
+   "We charge £2 for every ticket that is moved, taken at the time of the swap. It covers the card charges and stops people swapping on a whim.",
+   "About twenty volunteers take turns in the box office, two on each shift, and most of them are retired.",
+   "Very often only part of a party can't come, so we need to move some of the tickets in a booking and leave the rest where they are.",
+   "A swap has to be made at least 24 hours before the performance that was originally booked. After that the ticket stands, because we have no chance of selling the seat again.",
+   "There is one desktop computer at the box office counter and a laptop we use at the door on show nights.",
+   "We put on five productions a year, each running for about eight performances over two weeks.",
+   "If the new night costs more than the old one, the customer pays the extra. If it costs less, we do not give anything back.",
+   "We get a dozen or so of these requests for every production, nearly all of them by phone.",
+   "A swap does not have to be to the same show: people can move to any performance of anything we have on sale. Otherwise someone who is away for the whole run just asks for a refund.",
+   "Complimentary tickets cannot be moved. The cast and crew get them for a particular night, and they would all move to the last Saturday if they could.",
+   "I pass the takings figures to our treasurer every Monday morning."
+  ],
+  "deciding": [
+   2,
+   4,
+   5,
+   8,
+   10,
+   11
+  ]
+ },
+ "q5": {
+  "name": "Costume production bookings",
+  "idea": "More and more of our work is schools and amateur dramatic societies hiring thirty or forty costumes for one show, and at the moment every costume has to go in as its own hire under the teacher's name. I want to be able to put a whole production on one booking with one invoice, so we can see what is out for which show. It takes most of a day every time a big show goes out or comes back, and things get missed.",
+  "facts": [
+   "Four people work in the shop: the owner, two full-time assistants and a student who helps on Saturdays.",
+   "A production is charged by the week, not by the day: each costume's normal hire price for the first week and half that price for each week after. Part of a week counts as a whole week.",
+   "The system runs on two Windows PCs at the counter and a laptop in the workroom at the back.",
+   "A group comes in for a fitting about three weeks before the show, and the costumes they choose are altered to fit the cast. From the fitting day nobody else may hire those costumes, even though they stay in the shop until collection.",
+   "A production pays one deposit of £150 for the whole booking, however many costumes are on it. The usual deposit on each costume is not taken.",
+   "There are about 2,300 costumes on the rails, as well as wigs, hats and props.",
+   "Everyone who works in the shop uses the system, and they all share one login.",
+   "Groups always take a few more costumes than they need and bring the spares back after the dress rehearsal. Anything returned within three days of collection is not charged for.",
+   "At the moment a big show is kept track of on a printed list in a ring binder by the till.",
+   "When a production is late back, the charge is a flat £20 for each day that anything is still out. The usual late fee on every costume is not charged.",
+   "About a dozen shows for this term are already in the system as separate hires. They must be gathered into productions without anyone typing them in again, and they keep the prices that were quoted.",
+   "Most ordinary customers hire a single costume for a party or a themed night out."
+  ],
+  "deciding": [
+   2,
+   4,
+   5,
+   8,
+   10,
+   11
+  ]
+ },
+ "q6": {
+  "name": "Prepaid session blocks",
+  "idea": "We sell blocks of six sessions for the price of five, paid up front, and at the moment we keep track of them on paper cards in a box at the front desk. It's a mess: cards go missing and nobody is sure how many sessions someone has left. I'd like the system to handle it properly, so we can sell a block to a patient, it counts the sessions down as they're used, and the desk can see what's left when they book someone in or take a payment. It should also stop us charging people at the desk for a session they've already paid for, which has happened more than once.",
+  "facts": [
+   "There are four physiotherapists including me, and two receptionists who share the front desk between them.",
+   "A block only covers ordinary 30-minute follow-up sessions. The first assessment, hour-long sessions and shockwave are always paid for separately at the normal price, even when the patient has a block running.",
+   "The system runs in the browser on the front desk computer and on a laptop in each of the three treatment rooms.",
+   "A block lasts six months from the day the first session is used, not from the day it was bought. After that any sessions left on it are lost.",
+   "If someone doesn't turn up, or cancels with less than 24 hours' notice, that counts as a session used from their block. Cancelling earlier than that costs them nothing.",
+   "We're open eight till seven on weekdays and on Saturday mornings, and we see about 180 appointments in a normal week.",
+   "A local developer built the system for us about six years ago and has since moved away. We use it for the diary, the patient notes and taking payments.",
+   "A block belongs to whoever paid for it, and they can let their partner or children use sessions from it. Plenty of parents buy one block and the whole family works through it.",
+   "If someone stops part-way and wants their money back, we charge the sessions they've had at the normal single price and refund whatever is left of what they paid. They don't keep the discount on a block they didn't finish.",
+   "Cards are taken on a separate card machine and the receptionist types the amount into the system afterwards. Hardly anyone pays cash now.",
+   "Many of our patients claim their physio back from a health cash plan, which only pays out against a receipt for each visit. So they need a receipt every time a session from a block is used, showing the date and that session's share of the block price, not just one receipt for the whole block.",
+   "The receptionists do nearly all the booking, mostly over the phone. Patients can't book themselves in online."
+  ],
+  "deciding": [
+   2,
+   4,
+   5,
+   8,
+   9,
+   11
+  ]
+ },
+ "q7": {
+  "name": "Late cancellation fee",
+  "idea": "Too many members book a car just in case and then drop the booking at the last minute, when it is too late for anyone else to plan around it. I want the booking system to charge a fee for cancelling late, so that people only book what they mean to use. It should turn up on the monthly bill with the rest of their driving, and members should be able to see what they are being charged for.",
+  "facts": [
+   "We have 212 members in about 140 households and nine cars, which stand at five fixed places around town.",
+   "Late means less than 48 hours before the start for a booking of 24 hours or more, and less than 12 hours before the start for a shorter one.",
+   "Members book on their phones or at home on a computer. The fleet coordinator works on a laptop and the treasurer on his own desktop.",
+   "The fee is half of what the booked time would have cost, with nothing for kilometres. It is never more than 30 euros for one booking.",
+   "If another member books that car for the time that was given up, the fee is dropped for the hours they take, since the co-operative has lost nothing on those.",
+   "Today a member can cancel right up to the start time and it costs nothing.",
+   "Shortening a booking late, or moving it to other hours, counts as cancelling the hours that are given up. Changing to a different car for the same hours costs nothing.",
+   "The fleet coordinator is our only paid person, at 20 hours a week. The treasurer and the rest of the board are volunteers.",
+   "Bills go out by email on the first working day of each month and are collected by direct debit ten days later.",
+   "The members' meeting agreed that the fee starts on 1 March 2027, and only for bookings made on or after that day. A booking made before then can be cancelled free, whenever it is for.",
+   "There is no fee when it is not the member's fault: when the fleet coordinator cancels the booking, or has marked the car out of service for that time. The fleet coordinator can also take a fee off afterwards and has to write down why.",
+   "The software was written for us about six years ago by a member who has since moved away."
+  ],
+  "deciding": [
+   2,
+   4,
+   5,
+   7,
+   10,
+   11
+  ]
+ },
+ "q8": {
+  "name": "veg box holds",
+  "idea": "Our box customers keep asking to put their veg box on hold when they go away. At the moment they text me and I have to remember it on packing day, and I forget about half of them, so last summer we packed and drove out a good dozen boxes to empty houses. I'd like customers to be able to put their own box on hold from the page where they look at their order, and for us not to have to remember anything.",
+  "facts": [
+   "We pack about 140 boxes a week in three sizes: small, medium and family.",
+   "I fix the picking numbers and the bought-in order first thing on Monday, so a hold has to be made by 8pm on Sunday to count for that week's box. A hold made later is still taken, but it starts the week after, and that week's box is packed and charged as usual.",
+   "Four of us use the system: me, my husband, and two part-timers who also work the shop till.",
+   "A held box is not charged, but only the first four in a calendar year. From the fifth one in a year the customer pays full price for a held box, because we have grown it for them either way.",
+   "Every hold needs a date the boxes start again, and it can run for no more than six weeks. We tried open-ended pauses by hand and people never came back.",
+   "The office computer is a Windows desktop, and there is an old laptop in the packing shed that we print from.",
+   "The scheme has been going for nine years, and my nephew built the system for us about four years ago.",
+   "A good third of our customers never log in and will carry on ringing the shop. Any of us must be able to put a hold on for a customer, under the same rules, and it should show who put it on.",
+   "We grow most of the veg ourselves on about six acres, and the shop also sells bread, eggs and cheese from nearby producers.",
+   "A customer on hold must still be on the packing list and the driver's sheet, clearly marked as on hold and left out of the totals. When a regular name just vanishes, the packers think the list is wrong and pack a box anyway.",
+   "A customer can shorten or cancel a hold themselves, but only up to 8pm on the Sunday before the box they want back. If they come home early on a Tuesday there is no box for them that week.",
+   "Two vans do the delivery rounds, and about thirty customers collect their box from the shop instead."
+  ],
+  "deciding": [
+   2,
+   4,
+   5,
+   8,
+   10,
+   11
+  ]
+ },
+ "q9": {
+  "name": "Kiln space booking",
+  "idea": "I want to stop charging by the shelf and charge for each piece by its size instead, height times width times depth. At the moment someone with three small bowls pays the same half shelf as someone who packs it solid, and the tall pieces that eat up the headroom get off lightly. Members should still book into a firing ahead of time the way they do now. Can you change it over?",
+  "facts": [
+   "We have about 85 members, and around 30 of them fire something in a typical month.",
+   "A piece's size is the box it would fit in, handles and spouts included, with each side rounded up to the next whole centimetre before multiplying. The price is £1.20 for every 1,000 cubic centimetres.",
+   "Three of us work here: me and two part-time technicians who load and unload the kilns.",
+   "When members book they give a rough size so we can plan the load, but the bill is worked out only from what we measure with a ruler when the piece is dropped off. What the member typed is never what they are charged.",
+   "A firing stops taking bookings once the sizes booked into it add up to half the kiln's inside space, because pots can't be packed tighter than that. That is 120 litres for the big kiln and 30 litres for the small one.",
+   "We have two electric kilns, a big front-loader and a small top-loader, and we run about two bisque firings and one glaze firing a week.",
+   "Today a full shelf costs £20 and a half shelf £11, whatever is on it.",
+   "Every piece is charged as at least 500 cubic centimetres, however small it is, so nothing costs less than 60p. Test tiles and beads take as much handling as a mug.",
+   "The new charging starts with firings on 1 February 2027. A firing on or after that date is charged by size even if the shelf was booked earlier, and firings before it keep their shelf prices on old bills.",
+   "We use the system on a Windows desktop at the front desk, and members use it on their phones.",
+   "Someone who books into a firing and brings nothing is charged a flat £5, unless they cancel at least two days before the firing.",
+   "Bills go out by email on the first of each month, and most members pay by bank transfer."
+  ],
+  "deciding": [
+   2,
+   4,
+   5,
+   8,
+   9,
+   11
+  ]
+ },
+ "q10": {
+  "name": "repair target dates",
+  "idea": "I want every repair to have a priority, emergency, urgent or routine, and a date it should be done by that the system works out from the priority. Jobs that have gone past their date should stand out, and the monthly report for the maintenance committee should say how many were late. At the moment we only find out a job has dragged on when the member raises it at a general meeting, and that is embarrassing for everybody.",
+  "facts": [
+   "We are a housing co-op of 84 homes in three blocks in Leeds.",
+   "Emergencies are to be done within 24 hours by the clock, weekends included. Urgent is 5 working days and routine is 20 working days, and working days for us are Monday to Friday without bank holidays.",
+   "The repairs desk is me and one part-time assistant, and a volunteer from the maintenance committee covers when either of us is away.",
+   "Only the desk sets the priority. A repair a member reports online comes in with none until we have looked at it, and members are never offered the choice, because everyone would pick emergency and an emergency call-out costs us double.",
+   "While a job is waiting for the member to let the contractor in, that time does not count against the target. Waiting for parts does count.",
+   "We log about 40 repairs a month, more in winter when the boilers and gutters play up.",
+   "The office has two Windows desktop PCs, and I sometimes look at the list on my phone from home.",
+   "The jobs already open on the day this goes in should all be treated as routine with the clock starting that day, not from when they were first reported. Otherwise the first report shows nearly all of them late.",
+   "We use five regular contractors: a plumber, an electrician, a roofer, a joiner and a general builder.",
+   "Members must not see the due date or the late marker on their own repair page, because it is a target for us and not a promise to them. Contractors should see the due date on the job sheet we send them.",
+   "If we change a job's priority later, the new target runs from the moment we changed it, not from when the job was first reported. Otherwise a routine job that turns urgent after three weeks is late the second we touch it.",
+   "Today I keep track of old jobs by sorting the list by date and scrolling to the bottom."
+  ],
+  "deciding": [
+   2,
+   4,
+   5,
+   8,
+   10,
+   11
+  ]
+ },
+ "q11": {
+  "name": "Laundry weight billing",
+  "idea": "I want to start charging our hotels by weight instead of per piece. Counting every sheet and towel takes two people most of the morning, and the hotels argue with our counts nearly every week anyway. We have bought a platform scale, so someone can type in what it reads and the invoices should work the charge out from that.",
+  "facts": [
+   "Sixteen people work here: eleven on the wash floor, three drivers, and two of us in the office.",
+   "The weight we charge for is the clean, dry linen on its way out to the hotel, weighed after it is packed. Dirty linen comes in damp and can weigh a third more, and no hotel will pay for water.",
+   "The office has two Windows desktops, and there is one Android tablet on the wash floor. Everything is on the same Wi-Fi.",
+   "Hotels go over to weight one at a time, each from the first of the month after it signs its new contract. The others stay on piece prices until theirs come up, and a few run into 2029.",
+   "Linen is weighed standing in its wheeled cage, and the cages are not alike: each has a number and its empty weight painted on the side, anywhere from 38 to 56 kilos. We charge for the linen only, so the cage's own weight has to come off.",
+   "The office manager makes the invoices, the floor supervisor enters each day's work, and I mostly look at the month's totals.",
+   "We wash for 34 hotels, from guesthouses with twenty rooms to one with just over three hundred.",
+   "Each hotel on weight has two prices per kilo, one for flat linen such as sheets and tablecloths and a higher one for towelling, which takes far longer to dry. The two kinds are packed in separate cages.",
+   "We have used this program for about six years. A freelancer looks after it and comes in when something breaks.",
+   "Duvets, pillows, curtains and staff uniforms stay charged per piece at today's prices, also for a hotel that has gone over to weight. They go through by hand and are never put on the scale.",
+   "Every delivery to a hotel on weight has a minimum charge of 40 euros. If what is on the van comes to less, the hotel pays 40, because the stop costs us the same.",
+   "We run three vans six days a week, and nothing goes out on Sundays."
+  ],
+  "deciding": [
+   2,
+   4,
+   5,
+   8,
+   10,
+   11
+  ]
+ },
+ "q12": {
+  "name": "Print shop deposits",
+  "idea": "We keep getting stung by people who place an order, we print it, and then they never come back to collect it or pay. I want the system to make us take a deposit before a job goes ahead, and to show clearly which jobs are still waiting on one. The deposit should then come off what the customer owes at the end, so the invoice is right without anyone doing sums at the counter.",
+  "facts": [
+   "There are five of us: me, a production manager, two people on the presses and finishing, and a part-timer on the counter.",
+   "Customers who have a monthly account with us, such as the two schools and the letting agents, never pay a deposit. Their jobs go straight through and onto the month's statement as they do now.",
+   "We use the system in a browser on two Windows PCs at the counter and an old iMac in the back by the presses.",
+   "The deposit is half the job's total including VAT. A job that comes to less than 100 pounds has no deposit: it is paid in full up front instead.",
+   "The date we promise a job for is counted from the day the deposit is paid, not the day the order was taken. If the customer pays three days late, the job is due three days later.",
+   "We take about forty jobs a week, mostly business cards, flyers, booklets and banners.",
+   "At the moment, when someone pays something up front, whoever took the money types it into the job's notes.",
+   "Artwork and proofs can be done before the deposit is in. What has to wait is ordering paper in for the job and putting it on a press.",
+   "Our bookkeeper comes in on Thursday mornings and works from the invoices the system prints.",
+   "If a customer cancels after paying a deposit, they get it back in full unless we have already sent them a proof. Once a proof has gone out, we keep the deposit.",
+   "Only I or my production manager can let a job through without its deposit, and we have to type in why. The counter staff must not be able to.",
+   "We have used this system for about four years; before that it was a paper docket book."
+  ],
+  "deciding": [
+   2,
+   4,
+   5,
+   8,
+   10,
+   11
+  ]
+ },
+ "q13": {
+  "name": "Campsite booking deposits",
+  "idea": "We get too many people who book a pitch and then don't turn up, and by the time we know, it's too late to let anyone else have it. I'd like the booking system to take a deposit when someone books, with the rest paid when they arrive. It should be obvious on the screen and on the arrivals list who has paid what.",
+  "facts": [
+   "We have 64 pitches and we're open from the start of April to the end of October.",
+   "The deposit is the price of the first night of the stay, whatever the pitch and however long they're staying. It is not a percentage of the bill.",
+   "Three of us use the system: me, my husband, and a student who covers reception at weekends in summer.",
+   "Anyone booking less than a week before they arrive, including people who just turn up at the gate, pays no deposit. They pay the whole stay on arrival, the same as today.",
+   "We already hold about 140 bookings for this season that were taken without a deposit. Those stay as they are: we are not going back to ask those people for money.",
+   "It runs on the one PC in the reception hut, and we print the arrivals list from it every morning.",
+   "Bookings come in by phone and email, and whoever is at reception types them in.",
+   "If someone cancels 14 days or more before their arrival date, they get the deposit back in full. Any later than that and we keep it.",
+   "About half our visitors bring tents and the rest come in caravans or motorhomes.",
+   "If the deposit has not arrived five days after the booking was made, the booking should lapse and the pitch go back on sale without anyone having to do anything. We haven't the time to chase people.",
+   "Deposits are paid by bank transfer, so they must stay out of the daily till total, which has to match the cash drawer and the card machine. They want a line of their own on the takings sheet.",
+   "My husband and I bought the site eleven years ago, and the booking system was written for us about six years ago."
+  ],
+  "deciding": [
+   2,
+   4,
+   5,
+   8,
+   10,
+   11
+  ]
+ }
+}
