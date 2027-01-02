@@ -27,6 +27,7 @@ import {
   ingestVerdict,
   salvageVerdict,
   pickBoard,
+  questionChoices,
   COVERAGE_HINT,
   closeReviewersHint,
   noSpecialistMatched,
@@ -41,6 +42,7 @@ import {
   type Clarification,
   type EnhanceResult,
   type EnhanceStage,
+  type QuestionChoices,
   type SynthesisBody,
 } from "../core/stages.ts";
 import { redact } from "../core/redact.ts";
@@ -69,7 +71,7 @@ export interface PendingTask {
 
 export type Step =
   | { kind: "tasks"; phase: Phase; title: string; tasks: PendingTask[] }
-  | { kind: "questions"; questions: string[]; answersFile: string; refinedPrompt: string }
+  | { kind: "questions"; questions: string[]; choices: QuestionChoices[]; answersFile: string; refinedPrompt: string }
   | { kind: "blocked"; reason: string; flags: string[] }
   /**
    * `retryable`: resume (or retry) can get past it, because it gives the unfinished steps fresh tries.
@@ -568,7 +570,7 @@ function advanceRun(store: RunStore, ctx: PipelineContext): Step {
       if (enhancement.follow_up_questions.length === 0) {
         writeAnswers(store, [], false, "no questions");
       } else if (opts.ask) {
-        return { kind: "questions", questions: enhancement.follow_up_questions, answersFile: store.path(ANSWERS_FILE), refinedPrompt: enhancement.refined_prompt };
+        return { kind: "questions", questions: enhancement.follow_up_questions, choices: questionChoices(enhancement), answersFile: store.path(ANSWERS_FILE), refinedPrompt: enhancement.refined_prompt };
       } else {
         writeAnswers(store, [], true, "not asked; the questions are carried as unconfirmed assumptions");
       }

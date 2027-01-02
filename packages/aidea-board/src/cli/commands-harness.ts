@@ -10,7 +10,7 @@ import { MAX_PROMPT_CHARS } from "../core/board-limits.ts";
 import { NEVER_EXCLUDED } from "../core/board.ts";
 import { PRICES_CHECKED_ON } from "../core/models.ts";
 import { nextRoundRequest, rereadReport } from "../core/board.ts";
-import { BoardError, followUpQuestions, pickBoard, type Clarification, type EnhanceResult } from "../core/stages.ts";
+import { BoardError, choiceAnswer, pickBoard, type Clarification, type EnhanceResult, type QuestionChoices } from "../core/stages.ts";
 import { advance, ANSWERS_FILE, ENDING, runTier, writeAnswers, type PipelineContext, type Step } from "../run/pipeline.ts";
 import { readUsage, summarizeUsage } from "../run/runner.ts";
 import { OUTCOMES, RunStore, type Outcome, type RunMode, type RunOptions } from "../run/store.ts";
@@ -207,9 +207,12 @@ export function stepJson(store: RunStore, step: Step, flags: HarnessFlags = { pr
         status: "questions",
         run,
         questions: step.questions,
+        // One entry per question, in the same order. The first choice is the suggestion; an empty list means the question is open.
+        question_choices: step.choices,
         refined_prompt: step.refinedPrompt,
         answers_file: file,
-        answers_format: 'A JSON array with one string per question, in order. Use "" for a question the person skipped.',
+        answers_format:
+          'A JSON array with one entry per question, in order: the number of the choice the person picked (1 for the first choice), a string with their own words, or "" for a question they skipped.',
         answer_command: `${cli} answer ${shellQuote(run)} --file ${shellQuote(file)}${pa}`,
         skip_command: `${cli} answer ${shellQuote(run)} --skip${pa}`,
       };
@@ -311,7 +314,19 @@ export async function cmdNext(argv: string[]): Promise<number> {
   return printStep(store, harnessFlags(values));
 }
 
-function parseAnswers(text: string, questions: string[]): Clarification[] {
+/** The answer a picked choice stands for. A number that is not one of the question's choices is refused, never read as something else. */
+function pickedAnswer(index: number, pick: number, questions: string[], choices: QuestionChoices[]): Clarification {
+  const n = index + 1;
+  const offered = choices[index]?.choices ?? [];
+  if (offered.length === 0) throw new UsageError(`Answer ${n} is a number, but question ${n} lists no choices. Give the person's own words as a string.`);
+  const choice = Number.isInteger(pick) ? offered[pick - 1] : undefined;
+  if (!choice) {
+    throw new UsageError(`Answer ${n} picks choice ${pick}, but question ${n} lists ${offered.length} choices. Use a number from 1 to ${offered.length}, or a string with the person's own words.`);
+  }
+  return { question: questions[index] ?? "", answer: choiceAnswer(choice), pick };
+}
+
+function parseAnswers(text: string, questions: string[], choices: QuestionChoices[]): Clarification[] {
   let raw: unknown;
   try {
     raw = JSON.parse(text);
@@ -320,14 +335,13 @@ function parseAnswers(text: string, questions: string[]): Clarification[] {
   }
   if (raw && typeof raw === "object" && !Array.isArray(raw) && Array.isArray((raw as { answers?: unknown }).answers)) raw = (raw as { answers: unknown[] }).answers;
   if (!Array.isArray(raw)) throw new UsageError("The answers must be a JSON array.");
-  if (raw.every((a) => typeof a === "string")) {
-    if (raw.length > questions.length) throw new UsageError(`There are ${raw.length} answers for ${questions.length} questions.`);
-    return raw
-      .map((a, i) => ({ question: questions[i] ?? "", answer: (a as string).trim() }))
-      .filter((c) => c.question && c.answer);
-  }
+  const byPlace = (a: unknown) => typeof a === "string" || typeof a === "number";
+  if (raw.every(byPlace) && raw.length > questions.length) throw new UsageError(`There are ${raw.length} answers for ${questions.length} questions.`);
+  // Each entry is read by its own form, so a message about a bad entry names that entry.
   return raw.map((a, i) => {
-    if (!a || typeof a !== "object" || typeof (a as Clarification).answer !== "string") throw new UsageError(`Answer ${i + 1} must be a string or {"question", "answer"}.`);
+    if (typeof a === "string") return { question: questions[i] ?? "", answer: a.trim() };
+    if (typeof a === "number") return pickedAnswer(i, a, questions, choices);
+    if (!a || typeof a !== "object" || typeof (a as Clarification).answer !== "string") throw new UsageError(`Answer ${i + 1} must be a string, the number of a choice, or {"question", "answer"}.`);
     const c = a as Partial<Clarification>;
     return { question: typeof c.question === "string" && c.question.trim() ? c.question.trim() : questions[i] ?? "", answer: (c.answer ?? "").trim() };
   }).filter((c) => c.question && c.answer);
@@ -349,16 +363,20 @@ export async function cmdAnswer(argv: string[], hasResume = true): Promise<numbe
   const store = resolveRun(positionals[0], () => runsDirFrom(values["runs-dir"]));
   const meta = store.meta();
   if (store.exists(ANSWERS_FILE)) throw new UsageError("Answers are already recorded for this run. Start a new run to answer differently.");
-  const first = store.readJson<{ value?: { follow_up_questions?: unknown } }>("enhance/initial/orchestrator.json");
-  // The same cleaning as when the answer was first read, so each answer is recorded under the text the pipeline asked.
-  const questions = followUpQuestions(first?.value && typeof first.value === "object" ? first.value.follow_up_questions : undefined);
-  if (!questions.length) throw new UsageError("This run has no questions waiting for answers.");
+  // The questions and their choices come from the pipeline itself, as for the step that printed them: each answer is
+  // recorded under the text that was asked, and a pick stands for the choice that was shown. Reading the stored result
+  // here instead would take a file that was changed after the questions were printed at its word.
+  const waiting = advance(store, harnessContext(flags));
+  // A run that failed or is blocked says so as it does for "next", and records nothing.
+  if (waiting.kind === "failed" || waiting.kind === "blocked") return printStep(store, flags);
+  if (waiting.kind !== "questions") throw new UsageError("This run has no questions waiting for answers.");
+  const { questions, choices } = waiting;
   if (values.skip && values.file) throw new UsageError("Use --file or --skip, not both.");
   if (values.skip) {
     writeAnswers(store, [], true, "skipped by the person");
   } else {
     if (!values.file) throw new UsageError("Give the answers with --file answers.json (or --file - for standard input), or --skip.");
-    const answers = parseAnswers(readAnswersFile(store, values.file), questions);
+    const answers = parseAnswers(readAnswersFile(store, values.file), questions, choices);
     writeAnswers(store, answers, answers.length === 0, answers.length === 0 ? "no answers given" : undefined);
   }
   store.updateMeta({ status: "in_progress" });

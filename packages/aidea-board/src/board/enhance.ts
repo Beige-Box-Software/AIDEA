@@ -25,6 +25,17 @@ export const SPECIALIST_NAMES: Readonly<Record<SpecialistId, string>> = {
  */
 export const MAX_FOLLOW_UP_QUESTIONS = 8;
 
+/**
+ * The most choices one follow-up question keeps, and the longest header a
+ * question with choices carries. Among the question tools of the coding agents
+ * read for design/question-rounds.md, the narrowest takes three choices and
+ * the narrowest header holds twelve characters, so a question fits every one
+ * of them as it is printed. The first-pass prompt below and the code that
+ * cleans the choices (src/core/stages.ts) read these.
+ */
+export const MAX_QUESTION_CHOICES = 3;
+export const MAX_CHOICE_HEADER_CHARS = 12;
+
 export const SPECIALIST_PROMPTS: Readonly<Record<SpecialistId, string>> = {
   clarity_analyst: `You are a requirements analyst. The input is a person's idea or request for software that a board of expert reviewers, and then a coding agent, will work from. It is not a prompt for a language model: never suggest personas, roles, output formats or prompt-writing techniques.
 Your lens: is it clear what to build? Check the goal, who it is for, what is in and out of scope, constraints (platform, stack, budget, data, deadlines) and how anyone would know it works.
@@ -145,7 +156,10 @@ CHANGES_MADE: "[what changed] - [reason]", written for the person, not for anoth
 JSON only, no markdown:
 {"enhancement_status":"enhanced|partial|blocked","refined_prompt":"the refined request, or empty string if blocked","follow_up_questions":["one decision per question, max ${MAX_FOLLOW_UP_QUESTIONS}"],"changes_made":["what changed - reason"],"security_flags":["hard flag, [] if clean"],"overall_security_level":"clean|caution|blocked","inferred_intent":"pass through from the Intent Analyst verbatim","unresolved_assumptions":["assumption, max 6"]}`;
 
-const INITIAL_STAGE_ADDON = `\n\nThis is the first pass. Populate follow_up_questions with up to ${MAX_FOLLOW_UP_QUESTIONS} questions that, if the person answers them, would allow a more targeted refinement in a second pass. If no clarification is needed, return an empty array.`;
+const INITIAL_STAGE_ADDON = `\n\nThis is the first pass. Populate follow_up_questions with up to ${MAX_FOLLOW_UP_QUESTIONS} questions that, if the person answers them, would allow a more targeted refinement in a second pass. If no clarification is needed, return an empty array.
+
+Also add follow_up_choices to the JSON: for each question whose answer is one of a few likely options, the options the person can pick from. Give 2 or ${MAX_QUESTION_CHOICES} choices that lead to different software, each with a label of 1 to 5 words and one sentence on what that answer leads to. Put the choice you would suggest first. A yes-or-no question gets both answers as its choices. The person can always answer in their own words, so add no choice such as "Other" or "Not sure", and write no link in a choice. Give no entry to a question that only the person's own words can answer, such as a name, a number or a date: it stays in follow_up_questions and is asked without choices. "question" repeats the question word for word, and "header" names its subject in at most ${MAX_CHOICE_HEADER_CHARS} characters. [] if no question has choices.
+"follow_up_choices":[{"question":"the question, word for word as in follow_up_questions","header":"at most ${MAX_CHOICE_HEADER_CHARS} characters","choices":[{"label":"1 to 5 words","description":"one sentence"}]}]`;
 
 /** The orchestrator's system prompt for a stage ("initial" asks for follow-up questions). */
 export function enhanceOrchestratorSystem(stage: "initial" | "further" | undefined): string {

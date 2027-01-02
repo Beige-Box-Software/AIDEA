@@ -4,7 +4,9 @@
 
 import {
   COMPRESS_SYSTEM,
+  MAX_CHOICE_HEADER_CHARS,
   MAX_FOLLOW_UP_QUESTIONS,
+  MAX_QUESTION_CHOICES,
   MAX_REVIEWERS,
   REVIEWER_BY_ID,
   REVIEWER_PREAMBLE,
@@ -54,13 +56,15 @@ import {
   type SpecialistId,
   type SynthesisInput,
 } from "./board.ts";
-import { oneLine } from "./redact.ts";
+import { oneLine, redact } from "./redact.ts";
 import type { ModelTask } from "../providers/types.ts";
 import type { CustomReviewer } from "../storage/agents-store.ts";
 
 export interface Clarification {
   question: string;
   answer: string;
+  /** Set when the person picked one of the question's choices: its number, from 1. The answer is then that choice's text. */
+  pick?: number;
 }
 
 export type EnhanceStage = "initial" | "further";
@@ -162,10 +166,31 @@ export function enhanceOrchestratorTask(
   };
 }
 
+/** One likely answer to a follow-up question: a short label, and a sentence on what that answer leads to. */
+export interface QuestionChoice {
+  label: string;
+  description: string;
+}
+
+/** The choices the first pass gave for one of its questions. `question` is that question's text, as followUpQuestions() keeps it. */
+export interface FollowUpChoices {
+  question: string;
+  header: string;
+  choices: QuestionChoice[];
+}
+
+/** What a command shows with one question: a short header, and its choices or none for an open question. */
+export interface QuestionChoices {
+  header: string;
+  choices: QuestionChoice[];
+}
+
 export interface EnhanceResult {
   enhancement_status: "enhanced" | "partial" | "blocked";
   refined_prompt: string;
   follow_up_questions: string[];
+  /** Only the questions that have choices, in the order of the questions. The first choice of each is the suggestion. */
+  follow_up_choices: FollowUpChoices[];
   changes_made: string[];
   security_flags: string[];
   overall_security_level: "clean" | "caution" | "blocked";
@@ -197,6 +222,95 @@ export function followUpQuestions(value: unknown): string[] {
   return value.map((q) => oneLine(q, MAX_QUESTION_CHARS - 1)).filter(Boolean).slice(0, MAX_FOLLOW_UP_QUESTIONS);
 }
 
+const MAX_CHOICE_LABEL_CHARS = 60;
+const MAX_CHOICE_DESCRIPTION_CHARS = 200;
+/**
+ * A choice is shown to be picked, on some hosts as a card or in a message that
+ * renders Markdown: a link in it could be followed before anyone checked it.
+ * This finds what renders as a link: a scheme with a slash after it, a
+ * scheme-relative //host, www., mailto: and the Markdown form ](. A bare
+ * domain name is not counted, as in the brief (LINK_RE and BARE_DOMAIN_RE in
+ * src/board/synthesis.ts): a library's name can look the same.
+ */
+const LINK_IN_CHOICE = /[a-z][a-z0-9+.-]*:\/|(?<![\w:/])\/\/[a-z0-9]|\bwww\.|\bmailto:|\]\(/i;
+
+/**
+ * One field of a choice as it is printed and stored: one line, with a key in
+ * it masked. The run folder stores every text masked, so the masking happens
+ * here, before two labels are compared: the list a command prints and the list
+ * a pick is read against are then the same list.
+ */
+function choiceText(value: unknown, max: number): string {
+  return oneLine(typeof value === "string" ? redact(value) : value, max);
+}
+
+/**
+ * The choices of one question, or none when the question is to be asked open.
+ * They are model text, or text read back from a run folder, so each is rebuilt
+ * field by field as one line. A choice that cannot be shown safely is left
+ * out: one with no label, with a link, with a label another choice has, or
+ * with a label too long to tell apart at a glance (a label is not cut, because
+ * the cut end could be the part that differs). The first choice is the
+ * suggestion, so when it is the one left out the question is open: the next
+ * choice would otherwise be shown as suggested, which no model said.
+ */
+function cleanChoices(value: unknown): QuestionChoice[] {
+  if (!Array.isArray(value)) return [];
+  const kept: QuestionChoice[] = [];
+  const labels = new Set<string>();
+  for (const [i, item] of value.entries()) {
+    const c = item as { label?: unknown; description?: unknown } | null;
+    const label = choiceText(c?.label, MAX_CHOICE_LABEL_CHARS);
+    const description = choiceText(c?.description, MAX_CHOICE_DESCRIPTION_CHARS - 1);
+    const usable = label !== "" && label.length <= MAX_CHOICE_LABEL_CHARS && !labels.has(label.toLowerCase()) && !LINK_IN_CHOICE.test(label) && !LINK_IN_CHOICE.test(description);
+    if (!usable && i === 0) return [];
+    if (!usable) continue;
+    labels.add(label.toLowerCase());
+    kept.push({ label, description });
+    if (kept.length === MAX_QUESTION_CHOICES) break;
+  }
+  return kept.length >= 2 ? kept : [];
+}
+
+/**
+ * The choices in an orchestrator's answer, whether it just arrived or is read
+ * back from a run folder, for the questions followUpQuestions() keeps from the
+ * same answer. An entry names its question by the question's own text, cleaned
+ * as the question is: a model copies a sentence more reliably than it counts a
+ * place in a list, and an entry that names no kept question is left out, where
+ * a number that is off by one would put the choices under another question.
+ * Nothing here fails the step: an entry that is not a usable list of choices
+ * for a kept question is left out, and its question is asked open.
+ */
+export function followUpChoices(questions: unknown, choices: unknown): FollowUpChoices[] {
+  const asked = followUpQuestions(questions);
+  const out: FollowUpChoices[] = [];
+  for (const item of Array.isArray(choices) ? choices : []) {
+    const entry = item as { question?: unknown; header?: unknown; choices?: unknown } | null;
+    const question = oneLine(entry?.question, MAX_QUESTION_CHARS - 1);
+    if (!question || !asked.includes(question) || out.some((o) => o.question === question)) continue;
+    const kept = cleanChoices(entry?.choices);
+    if (kept.length === 0) continue;
+    // Like a label, a header that does not fit is not cut: the command then shows the question's number instead.
+    const header = choiceText(entry?.header, MAX_CHOICE_HEADER_CHARS);
+    out.push({ question, header: header.length <= MAX_CHOICE_HEADER_CHARS && !LINK_IN_CHOICE.test(header) ? header : "", choices: kept });
+  }
+  return out.sort((a, b) => asked.indexOf(a.question) - asked.indexOf(b.question));
+}
+
+/** One entry per question, in order, for a command to print. A header the model did not give is the question's number, in fixed words. */
+export function questionChoices(result: Pick<EnhanceResult, "follow_up_questions" | "follow_up_choices">): QuestionChoices[] {
+  return result.follow_up_questions.map((q, i) => {
+    const given = result.follow_up_choices.find((c) => c.question === q);
+    return { header: given?.header || `Question ${i + 1}`, choices: given?.choices ?? [] };
+  });
+}
+
+/** The answer a pick stands for: what the person read and chose, in one line. */
+export function choiceAnswer(choice: QuestionChoice): string {
+  return choice.description ? `${choice.label}: ${choice.description}` : choice.label;
+}
+
 export type Ingested<T> = { ok: T } | { retry: string };
 
 /** What the safety screen alone decides, before the orchestrator runs: a block with its reasons, or null. */
@@ -207,6 +321,7 @@ export function screenBlock(specialists: Partial<Record<SpecialistId, Record<str
     enhancement_status: "blocked",
     refined_prompt: "",
     follow_up_questions: [],
+    follow_up_choices: [],
     changes_made: [],
     security_flags: strs(gated.security_flags),
     overall_security_level: "blocked",
@@ -229,6 +344,7 @@ export function screenOnlyResult(specialists: Partial<Record<SpecialistId, Recor
     enhancement_status: "partial",
     refined_prompt: "",
     follow_up_questions: [],
+    follow_up_choices: [],
     changes_made: [],
     security_flags: strs(gated.security_flags),
     overall_security_level: level === "clean" || level === "caution" || level === "blocked" ? level : "caution",
@@ -268,6 +384,7 @@ export function ingestEnhanceOrchestrator(
       enhancement_status: status,
       refined_prompt: refined,
       follow_up_questions: followUpQuestions(o.follow_up_questions),
+      follow_up_choices: followUpChoices(o.follow_up_questions, o.follow_up_choices),
       changes_made: strs(o.changes_made),
       security_flags: strs(o.security_flags),
       overall_security_level: level === "clean" || level === "caution" || level === "blocked" ? level : "caution",

@@ -1,6 +1,6 @@
 # Design: question rounds and answer cards
 
-Status: slice 1 is built (`MAX_FOLLOW_UP_QUESTIONS` and the prompts in `packages/aidea-board/src/board/enhance.ts`, the answers screen in `packages/aidea-board/src/run/pipeline.ts`). Slices 2 to 5 are design only. The maintainer approved this design and slice 1 on 2027-01-02, with the safety screen reading the answers. The check in [eval/question-step/](../eval/question-step/RESULTS.md) found that slice 1 brings out more deciding facts than the step it replaced (4.2 against 3.5 of 6, which is exactly its pass mark) and fewer than a plain writer allowed the same eight questions (4.9). A variant that gave the questions to one writer with that plain wording was then built and counted in [eval/question-step-2/](../eval/question-step-2/RESULTS.md). It showed no gain over slice 1 (4.85 against 4.69 of 6, where its pass mark asked for 0.4 more), so it was not merged and slice 1 stands.
+Status: slice 1 is built (`MAX_FOLLOW_UP_QUESTIONS` and the prompts in `packages/aidea-board/src/board/enhance.ts`, the answers screen in `packages/aidea-board/src/run/pipeline.ts`). Slice 2 is built too: the first pass is asked for choices in `enhance.ts`, `packages/aidea-board/src/core/stages.ts` reads them, the commands print them as `question_choices`, and `skills/aidea/SKILL.md` says how a coding agent asks with them. Slices 3 to 5 are design only. The maintainer approved this design and slice 1 on 2027-01-02, with the safety screen reading the answers. The check in [eval/question-step/](../eval/question-step/RESULTS.md) found that slice 1 brings out more deciding facts than the step it replaced (4.2 against 3.5 of 6, which is exactly its pass mark) and fewer than a plain writer allowed the same eight questions (4.9). A variant that gave the questions to one writer with that plain wording was then built and counted in [eval/question-step-2/](../eval/question-step-2/RESULTS.md). It showed no gain over slice 1 (4.85 against 4.69 of 6, where its pass mark asked for 0.4 more), so it was not merged and slice 1 stands.
 
 ## The problem
 
@@ -46,9 +46,9 @@ The way of asking comes from Grill-Me (Matt Pocock's skills) and a little from B
 
 ## How questions are asked, answered and stored
 
-The Agent Skills format gives a skill no way to request a card, so the script cannot draw one. From slice 2 it prints each question with its choices, and `SKILL.md` tells the coding agent to use the host's own question tool. A host without one shows a numbered list. Every form takes typed words.
+The Agent Skills format gives a skill no way to request a card, so the script cannot draw one. Since slice 2 it prints each question with its choices, and `SKILL.md` tells the coding agent to use the host's own question tool. A host without one shows a numbered list. Every form takes typed words.
 
-What the script would print. `questions` stays a list of strings, so an older `SKILL.md` keeps working, and the choices sit beside it. The first choice is the suggestion. A question with no choices is open.
+What the script prints. `questions` stays a list of strings, so an older `SKILL.md` keeps working, and the choices sit beside it, one entry per question in the same order. The first choice is the suggestion. A question with no choices is open: its entry has an empty list, and its header is the question's number.
 
 ```json
 {
@@ -72,7 +72,7 @@ As a list, in the CLI and on any host without cards:
 1. Should an export include archived orders?
    a) Leave them out (suggested). The export holds open orders only, as the screen does today.
    b) Include them. The export holds every order, with a column that marks the archived ones.
-   Type a letter, or your own answer. Enter skips.
+   Type one letter to pick, or write your own answer in full. Enter skips.
 ```
 
 | Host | What its question tool takes | What the skill does there |
@@ -83,11 +83,11 @@ As a list, in the CLI and on any host without cards:
 | Cline, Zed | One question with plain choices | The list |
 | Cursor, Amp, Windsurf, goose | Not confirmed | The list |
 
-These shapes were read from each host's documentation or source. None was run.
+These shapes were read from each host's documentation or source. Claude Code was run on 2027-01-02 (version 2.1.358, its terminal app, with the skill from the working tree): five questions came as cards in two calls, and three picks, one typed answer and one dismissed card were recorded as three numbers, a string and `""`. After the review changed how choices find their question, it was run a second time the same day on another idea: of eight questions the five with choices came as cards in two calls and the three without came as one plain message, and four picks, one typed answer, two answers in the person's own words and one skipped question were recorded as four numbers, three strings and `""`. No other host was run.
 
-**Answered.** A pick goes into the answers file as a JSON number and typed words as a JSON string; `""` still means skipped. A number is refused today, so an older build refuses a pick and never misreads it. In the terminal one lone letter is a pick and anything else is the person's own words. An answer counts only when a person gave it: where a host answers on its own in an unattended mode or after a timeout, the coding agent runs the skip command. A skipped or unasked question goes into the prompt as open, and the suggestion is not attached to it.
+**Answered.** A pick goes into the answers file as a JSON number and typed words as a JSON string; `""` still means skipped. A build from before slice 2 refuses a number, so it refuses a pick and never misreads it. A number that is not one of the question's choices is refused as well. A pick is recorded as the choice's label and description in one line, which is the text the safety screen and the second pass then read. In the terminal one lone letter of the list is a pick, alone or as the list prints it (`b)`), and anything else is the person's own words, a number included. Words that point at a letter ("b, but only for admins") go on as typed, and no later step sees the list, so the terminal asks for an answer in full. An answer counts only when a person gave it: where a host answers on its own in an unattended mode or after a timeout, the coding agent writes `""` for that question. The skip command is for a person who would rather not answer at all. A skipped or unasked question goes into the prompt as open, and the suggestion is not attached to it.
 
-**Stored.** Answers stay in the run folder's `enhance/answers.json`, with the pick recorded beside the text. The run format number stays 2, because fields are only added. Choices are text a model wrote, so each one is rebuilt field by field, cut to a fixed length and printed as one line with control characters removed. A choice that holds a link is dropped. A malformed list of choices makes its question open and never fails the step.
+**Stored.** Answers stay in the run folder's `enhance/answers.json`, with the pick recorded beside the text. The run format number stays 2, because fields are only added. Choices are text a model wrote, so each one is rebuilt field by field and printed as one line with control characters removed. A list of choices names its question by the question's own text, not by a number: a model that miscounts then loses the choices, where a number that is off by one would put them under another question. A question keeps three choices at most, which is what the narrowest host in the table takes. A key in a choice is masked before two labels are compared, so the list that is printed and the list a pick is read against are the same. A description is cut at a fixed length. A label or a header that is too long is not cut, because the cut end could be the part that tells two choices apart: the choice is dropped, and the header falls back to the question's number. A choice that holds a link is dropped; a bare domain name is not counted as a link, as in the brief. When the first choice is the one dropped, the question is asked open, because the next choice would otherwise be shown as the suggestion. A malformed list of choices makes its question open and never fails the step.
 
 **Screened.** Since slice 1 the safety screen reads the answers before any other step does, as one more task in a run that has answers. The stricter of the two screen results counts, a damaged screen counts as caution at least, and a block ends the run. Answers are written into a model's task as JSON after a fixed sentence, so an answer of several lines cannot pass for part of the task.
 
@@ -109,13 +109,15 @@ These shapes were read from each host's documentation or source. None was run.
 | Slice | What it builds | Waits on |
 |---|---|---|
 | 1 | One round of up to eight questions, one decision each, typed as before. The screen reads the answers, answers are written into tasks as JSON, and questions are stored as one line | Built |
-| 2 | Choices and cards for those questions, in the skill and the CLI | Slice 1 |
+| 2 | Choices and cards for those questions, in the skill and the CLI | Built |
 | 3 | Up to four follow-ups, the playback card, and cards for start building, retry and another round | Slice 2 |
 | 4 | A question round after the reviewers and before the prompt | A decision on what the review stage is for |
 | 5 | Looking up facts in the project's files | A decision by the maintainer. It needs its own flag and its own screen |
 
 ## Not checked
 
-- No host's card was run. Cursor, Amp, Windsurf and goose could not be confirmed from their documentation.
+- Only Claude Code's card was run, twice, by the agent that built slice 2 and not by a person who wanted an answer. Codex, Gemini CLI, OpenCode and Copilot were read and not run. Cursor, Amp, Windsurf and goose could not be confirmed from their documentation.
+- Whether choices change what people answer was not counted. Both checks in `eval/` ran before a question had choices, and a suggestion that is listed first may be picked because it is first.
+- The first pass now also writes the choices, and its token limit was raised from 4,000 to 5,200 for that. The number is an estimate.
 - The check in `eval/question-step/` counts facts. It does not show that the finished prompt leads a coding agent to do more of what the person needed.
 - More questions may draw more "no strong view" answers, and the step that writes the prompt may turn those into work that is held back.

@@ -20,6 +20,18 @@ function defaultAnswer(task: ModelTask): string {
         enhancement_status: "enhanced",
         refined_prompt: "Build a small to-do web app with sign-in, per-user lists and a JSON export.",
         follow_up_questions: task.id.includes("further") ? [] : ["Who are the users?"],
+        follow_up_choices: task.id.includes("further")
+          ? []
+          : [
+              {
+                question: "Who are the users?",
+                header: "Users",
+                choices: [
+                  { label: "Just me", description: "One person with one account, and nothing is shared." },
+                  { label: "A small team", description: "A few people, each with an account and lists of their own." },
+                ],
+              },
+            ],
         changes_made: ["Named the core features - the idea listed none."],
         security_flags: [],
         overall_security_level: "clean",
